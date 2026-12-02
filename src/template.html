@@ -146,7 +146,7 @@
   .ans-name{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(1.5rem,3.4vh,2.2rem);line-height:1.1;margin:0}
   .ans-name span{color:var(--red)}
   .ans-meta{font-family:"Special Elite",monospace;color:var(--ink2);margin-top:6px;font-size:.9rem}
-  .ans-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:14px}
+  .ans-cols{display:grid;grid-template-columns:1fr;gap:18px;margin-top:14px}
   .ans-cols h4{margin:0 0 6px;font-family:"Special Elite",monospace;font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--red)}
   .ans-cols p{margin:0;font-size:.95rem;line-height:1.5}
   .facts{margin:0;padding:0;list-style:none;font-size:.9rem;line-height:1.4}
@@ -326,7 +326,7 @@ function buildSlides(){
         <li><b>💡 Hint:</b> stuck on the country? It shows a famous <b>food</b>, <b>landmark</b> and <b>person</b> from there.</li>
         <li><b>⏱ ${TIMER_SECONDS} seconds</b> per round. The timer starts when the round appears.</li>
         <li><b>🏆 Scoring:</b> <b>2 points</b> for the festival <i>and</i> the country, <b>1 point</b> for just one of them. The host adds points with the + next to each name.</li>
-        <li><b>🎉 Reveal:</b> stamps the answer, tells the story of the festival and gives you the country at a glance.</li>
+        <li><b>🎉 Reveal:</b> stamps the answer and tells the story of the festival.</li>
       </ul>
       <button class="act begin" id="beginBtn">✈ Start the World Tour</button>
       <button class="act" id="shuffleBtn" title="Deal the rounds in a new random order">🔀 Shuffle rounds</button>
@@ -337,7 +337,6 @@ function buildSlides(){
   GAME.forEach((q,i)=>{
     const s=document.createElement('section');
     s.className='slide'; s.dataset.i=i;
-    const ci=q.ci;
     s.innerHTML=`
       <div class="sheet">
         <div class="qhead">
@@ -371,15 +370,6 @@ function buildSlides(){
           </div>
           <div class="ans-cols">
             <div><h4>The story of the festival</h4><p>${esc(q.e)}</p></div>
-            <div><h4>${q.flag} The country at a glance</h4>
-              <ul class="facts">
-                <li><b>Capital</b><span>${esc(ci.capital)}</span></li>
-                <li><b>Language</b><span>${esc(ci.lang)}</span></li>
-                <li><b>People</b><span>${esc(ci.pop)}</span></li>
-                <li><b>Currency</b><span>${esc(ci.cur)}</span></li>
-                <li class="dyk"><b>Did you know?</b><span>${esc(ci.fact)}</span></li>
-              </ul>
-            </div>
           </div>
           ${creditsHTML(q)}
         </div>
