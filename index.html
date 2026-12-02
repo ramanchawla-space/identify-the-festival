@@ -267,7 +267,7 @@
 /* =========================================================================
    ROUNDS: 35 festivals, 35 different countries (no country appears twice).
    k: key (photos are media/<k>-1.jpg … -3.jpg) · f: festival · aka: also known as · co: country
-   c: three clues, revealed one at a time · h: country hint (food / landmark / famous person)
+   c: three clues, all shown from the start · h: country hint (food / landmark / famous person)
    e: the story of the festival · ci: country at a glance · reg: region (used to vary the shuffle)
    ========================================================================= */
 const GAME = [
@@ -281,7 +281,7 @@ const GAME = [
 "when": "March (full moon of Phalguna)",
 "c": [
 "It falls on the full moon of the last month of the Hindu lunar calendar. The night before, bonfires burn an effigy of a demoness named Holika.",
-"In the town of Barsana, women playfully beat men with wooden sticks in a version called Lathmar.",
+"In one town, women playfully beat men with wooden sticks in a version called Lathmar.",
 "The powders thrown, called gulal, were traditionally made from flowers such as palash, the 'flame of the forest'."
 ],
 "h": {
@@ -335,7 +335,7 @@ const GAME = [
 "when": "January – February",
 "c": [
 "The building blocks are sawn straight out of a frozen river and stacked into glowing palaces, some taller than a 7-storey building.",
-"Night temperatures in this north-eastern city, once called 'the Moscow of the East', can drop below −30 °C.",
+"Night temperatures in this north-eastern city can drop below −30 °C, and it has a strong Russian influence in its old architecture.",
 "It's called one of the world's four great winter festivals. The other three are in Japan, Canada and Norway."
 ],
 "h": {
@@ -551,7 +551,7 @@ const GAME = [
 "when": "May",
 "c": [
 "Every May, before sunrise, families pick fragrant Damask roses in a mountain village, then distil them in copper pots.",
-"Tradition says the village's rosewater is sent every year to help wash the Kaaba in Mecca.",
+"Tradition says the village's rosewater is sent every year to help wash the holiest shrine in Islam.",
 "The village is near a desert city famous for its carpets and a Persian garden on the UNESCO list."
 ],
 "h": {
@@ -687,7 +687,7 @@ const GAME = [
 "c": [
 "On the last Tuesday of January, nearly 1,000 torch-bearing 'guizers' march through a northern harbour town.",
 "Their leader, the Guizer Jarl, dresses as a hero from the Norse sagas.",
-"The night ends with a full-size replica longship set on fire. These islands are closer to Bergen than to their own capital."
+"The night ends with a full-size replica longship set on fire. These islands are closer to the Norwegian coast than to their own capital."
 ],
 "h": {
 "food": "Fish and chips, haggis and a Sunday roast",
@@ -1244,7 +1244,6 @@ const stage=document.getElementById('stage'), dotsWrap=document.getElementById('
       progress=document.getElementById('progress'), lightbox=document.getElementById('lightbox');
 let current=-1, timerId=null;
 const revealed = GAME.map(()=>false);      // answer shown?
-const shown = GAME.map(()=>1);             // clues uncovered (clue 1 is free)
 const esc = s => String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
 function photoHTML(q,k){
@@ -1269,15 +1268,15 @@ function buildSlides(){
         <li><b>👆 Add players first:</b> use <b>＋ Add Player</b> on the score card above and type each name. Any number of players fits.</li>
         <li><b>🌍 One festival per country:</b> ${GAME.length} festivals from ${GAME.length} different countries on every continent, dealt in a new random order each visit.</li>
         <li><b>📷 Exhibits:</b> each round has three real photos of the festival. Click any photo to enlarge it.</li>
-        <li><b>🔎 Clues:</b> clue 1 is showing. Press <b>Next Clue</b> to uncover clues 2 and 3, which get easier as you go.</li>
-        <li><b>💡 Country Hint:</b> stuck on the country? It shows a famous <b>food</b>, <b>landmark</b> and <b>person</b> from there.</li>
+        <li><b>🔎 Clues:</b> all three clues are on show from the start. The first is the hardest, the third the easiest.</li>
+        <li><b>💡 Hint:</b> stuck on the country? It shows a famous <b>food</b>, <b>landmark</b> and <b>person</b> from there.</li>
         <li><b>⏱ ${TIMER_SECONDS} seconds</b> per round. The timer starts when the round appears.</li>
-        <li><b>🏆 Scoring:</b> <b>2 points</b> for the festival <i>and</i> the country, <b>1 point</b> for just one of them. Award buttons appear on the answer card.</li>
+        <li><b>🏆 Scoring:</b> <b>2 points</b> for the festival <i>and</i> the country, <b>1 point</b> for just one of them. The host adds points with the + next to each name.</li>
         <li><b>🎉 Reveal:</b> stamps the answer, tells the story of the festival and gives you the country at a glance.</li>
       </ul>
       <button class="act begin" id="beginBtn">✈ Start the World Tour</button>
       <button class="act" id="shuffleBtn" title="Deal the rounds in a new random order">🔀 Shuffle rounds</button>
-      <div class="foot">Keys: ← → navigate · N next clue · H country hint · A reveal answer · Esc closes photo</div>
+      <div class="foot">Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
     </div>`;
   stage.appendChild(intro);
 
@@ -1294,15 +1293,14 @@ function buildSlides(){
         <h2 class="qtitle">Which <em>festival</em> is this, and in which <em>country</em>?</h2>
         <p class="qsub">All three photos show the same festival. 2 points for both answers, 1 point for either one.</p>
         <div class="wall" style="--n:3">${[0,1,2].map(k=>photoHTML(q,k)).join('')}</div>
-        <div class="clips">${q.c.map((c,k)=>`<div class="clip${k>0?' locked':''}" data-clip="${k}"><span class="n">${k+1}</span><span>${esc(c)}</span></div>`).join('')}</div>
+        <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${esc(c)}</span></div>`).join('')}</div>
         <div class="actions">
-          <button class="act clue" data-a="clue">🔎 Next Clue</button>
-          <button class="act hint" data-a="hint">💡 Country Hint</button>
+          <button class="act hint" data-a="hint">💡 Hint</button>
           <button class="act answer" data-a="answer">🎉 Reveal Answer</button>
           <span class="feedback" data-fb></span>
         </div>
         <div class="hintbox" data-hint>
-          <div class="hl">💡 Country hint: you'll find all of these there</div>
+          <div class="hl">💡 Hint: you'll find all of these in this country</div>
           <div class="hgrid">
             <div class="hitem"><span class="ic">🍲</span><span><b>Famous food</b>${esc(q.h.food)}</span></div>
             <div class="hitem"><span class="ic">🏛</span><span><b>Landmark</b>${esc(q.h.place)}</span></div>
@@ -1329,12 +1327,10 @@ function buildSlides(){
               </ul>
             </div>
           </div>
-          <div class="award" data-award></div>
           ${creditsHTML(q)}
         </div>
       </div>`;
     stage.appendChild(s);
-    s.querySelector('[data-a="clue"]').onclick=()=>nextClue(i);
     s.querySelector('[data-a="hint"]').onclick=()=>toggleHint(i);
     s.querySelector('[data-a="answer"]').onclick=()=>revealAnswer(i);
     s.querySelectorAll('.polaroid').forEach(p=>p.onclick=()=>openLightbox(p));
@@ -1365,47 +1361,18 @@ function buildSlides(){
 }
 
 function slideEl(i){ return stage.querySelector(`.slide[data-i="${i}"]`); }
-function paintClues(i){
-  const s=slideEl(i), n=revealed[i]?GAME[i].c.length:shown[i];
-  s.querySelectorAll('.clip').forEach((c,k)=>c.classList.toggle('locked',k>=n));
-  const b=s.querySelector('[data-a="clue"]'); b.disabled=n>=GAME[i].c.length;
-  b.textContent = n>=GAME[i].c.length ? '🔎 All clues shown' : `🔎 Next Clue (${n+1} of ${GAME[i].c.length})`;
-}
-function nextClue(i){
-  if(shown[i]>=GAME[i].c.length || revealed[i]) return;
-  shown[i]++; paintClues(i);
-  const c=slideEl(i).querySelector(`[data-clip="${shown[i]-1}"]`); c.classList.remove('fresh'); void c.offsetWidth; c.classList.add('fresh');
-  sfx.clue();
-}
 function toggleHint(i){ const h=slideEl(i).querySelector('[data-hint]'); h.classList.toggle('show'); if(h.classList.contains('show')) sfx.clue(); }
 function revealAnswer(i){
   const s=slideEl(i);
   const first=!revealed[i];
   s.classList.add('revealed');
-  revealed[i]=true; paintClues(i);
+  revealed[i]=true;
   s.querySelector('[data-ans]').classList.add('show');
-  renderAward(i);
   stopTimer(); markDots();
   s.querySelector('[data-fb]').textContent='';
   s.classList.remove('urgent','timesup');
   if(first){ sfx.stamp(); setTimeout(sfx.fanfare,250); setTimeout(()=>confetti(s.querySelector('.pstamp')),120); }
   setTimeout(()=>s.querySelector('[data-ans]').scrollIntoView({behavior:'smooth',block:'nearest'}),80);
-}
-/* quick award: +1 for festival or country, +2 for both. Gains this round are shown beside each name. */
-const gains = GAME.map(()=>new Map());
-function renderAward(i){
-  const box=slideEl(i).querySelector('[data-award]'); if(!box) return;
-  box.innerHTML='<span class="al">Award points:</span>';
-  if(!players.length){ box.innerHTML+='<span style="color:var(--muted);font-size:.85rem">Add players on the score card to award points here.</span>'; return; }
-  players.forEach((p,pi)=>{
-    const g=gains[i].get(p)||0;
-    const chip=document.createElement('span'); chip.className='chip';
-    chip.innerHTML=`${esc(p.name.trim()||'Player '+(pi+1))}<span class="gain">${g?'+'+g:''}</span><button title="Festival OR country">+1</button><button class="two" title="Festival AND country">+2</button>`;
-    const [b1,b2]=chip.querySelectorAll('button');
-    const give=n=>{ p.score+=n; gains[i].set(p,(gains[i].get(p)||0)+n); save(); renderPlayers(p,n); sfx.point(); renderAward(i); };
-    b1.onclick=()=>give(1); b2.onclick=()=>give(2);
-    box.appendChild(chip);
-  });
 }
 function openLightbox(p){
   const img=p.querySelector('img'); if(!img) return;
@@ -1460,7 +1427,7 @@ function showSlide(i){
   progress.textContent= isIntro ? 'Instructions' : isTally ? 'Final Scores' : `Round ${i+1} / ${GAME.length}`;
   document.getElementById('scorecard').classList.toggle('tally-mode',isTally);
   if(isTally){ renderTally(); setTimeout(()=>{ sfx.fanfare(); confetti(document.getElementById('winnerName')); }, 300+players.length*180); }
-  if(i>=0 && i<GAME.length){ paintClues(i); if(revealed[i]) renderAward(i); startTimer(i); }
+  if(i>=0 && i<GAME.length) startTimer(i);
   markDots();
   window.scrollTo({top:0});
 }
@@ -1473,7 +1440,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft') prevBtn.click();
   if(current>=0 && current<GAME.length){
     const k=e.key.toLowerCase();
-    if(k==='n') nextClue(current);
     if(k==='h') toggleHint(current);
     if(k==='a') revealAnswer(current);
   }
@@ -1543,11 +1509,10 @@ function renderPlayers(changed, delta){
       <button class="sbtn plus" title="Add a point">+</button><button class="pdel" title="Remove player">✕</button>`;
     const inp=el.querySelector('.pname');
     inp.oninput=()=>{ p.name=inp.value; save(); };
-    inp.onchange=()=>{ if(current>=0&&current<GAME.length&&revealed[current]) renderAward(current); };
     inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur(); };
     el.querySelector('.plus').onclick=()=>{ p.score++; save(); renderPlayers(p,1); sfx.point(); };
     el.querySelector('.minus').onclick=()=>{ p.score--; save(); renderPlayers(p,-1); };
-    el.querySelector('.pdel').onclick=()=>{ if(p.score===0||confirm(`Remove ${p.name||'Player '+(i+1)}?`)){ players.splice(i,1); save(); renderPlayers(); if(current>=0&&current<GAME.length&&revealed[current]) renderAward(current); } };
+    el.querySelector('.pdel').onclick=()=>{ if(p.score===0||confirm(`Remove ${p.name||'Player '+(i+1)}?`)){ players.splice(i,1); save(); renderPlayers(); } };
     el._p=p;
     playersEl.appendChild(el);
     if(changed===p && delta){ const sc=el.querySelector('.score'); sc.classList.add('pop'); if(delta<0) sc.classList.add('neg'); }
@@ -1569,7 +1534,6 @@ function fitPhotos(){ document.documentElement.style.setProperty('--sch', docume
 window.addEventListener('resize',fitPhotos);
 document.getElementById('addPlayer').onclick=()=>{
   players.push({name:'',score:0}); save(); renderPlayers();
-  if(current>=0&&current<GAME.length&&revealed[current]) renderAward(current);
   const ins=playersEl.querySelectorAll('.pname'); ins[ins.length-1].focus();
 };
 function renderTally(){
