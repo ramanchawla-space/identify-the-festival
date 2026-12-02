@@ -943,5 +943,105 @@
    "cur": "Russian ruble (₽)",
    "fact": "It spans 11 time zones, more than any other country."
   }
+ },
+ {
+  "k": "naadam",
+  "reg": "Asia",
+  "f": "Naadam",
+  "aka": "the 'Three Games of Men'",
+  "co": "Mongolia",
+  "flag": "🇲🇳",
+  "when": "11–13 July",
+  "c": [
+   "The jockeys are children, some as young as five, racing half-wild horses up to 25 km across open grassland.",
+   "Winning wrestlers do a slow 'eagle dance', flapping their arms, and wear tiny open-backed jackets so no woman can secretly compete.",
+   "Its nickname means 'the three games of men': wrestling, archery and horse racing."
+  ],
+  "h": {
+   "food": "Buuz (steamed mutton dumplings) and airag, fermented mare's milk",
+   "place": "A 40 m stainless-steel statue of a horseman on the open steppe",
+   "person": "Genghis Khan, founder of the largest land empire in history"
+  },
+  "e": "Naadam goes back centuries to the gatherings of nomadic tribes, where men proved their skill as warriors. The national festival opens in the capital's stadium with a grand parade, then wrestlers grapple with no weight classes and no time limit, archers (women too) shoot at small leather targets, and child jockeys gallop for miles. UNESCO listed it in 2010."
+ },
+ {
+  "k": "kukeri",
+  "reg": "Europe",
+  "f": "Surva Kukeri Festival",
+  "aka": "the Kukeri, in Pernik",
+  "co": "Bulgaria",
+  "flag": "🇧🇬",
+  "when": "Late January",
+  "c": [
+   "Thousands of men in huge furry costumes, wooden masks and up to 80 kg of bells dance through the streets to scare off evil spirits.",
+   "The heaviest bells hang from the dancers' belts, and the louder the clanging, the better the year's harvest is meant to be.",
+   "Some groups act out a mock wedding, with a man playing the bride, followed by a ritual ploughing of the fields."
+  ],
+  "h": {
+   "food": "Shopska salad, banitsa pastry and thick yoghurt",
+   "place": "Rila Monastery, with its striped arches and painted walls",
+   "person": "Hristo Stoichkov, Ballon d'Or-winning footballer (1994)"
+  },
+  "e": "Kukeri rituals are pre-Christian winter customs from across the Balkans. Masked men called kukeri go from house to house to chase away bad luck and bring health and good harvests. The Surva festival in Pernik, held since 1966, gathers more than 100 groups and around 6,000 performers. UNESCO listed the Surva customs of the Pernik region in 2015."
+ },
+ {
+  "k": "binche",
+  "reg": "Europe",
+  "f": "Carnival of Binche",
+  "aka": "the Gilles of Binche",
+  "co": "Belgium",
+  "flag": "🇧🇪",
+  "when": "Shrove Tuesday (February / March)",
+  "c": [
+   "At dawn, costumed men stamp through town in wooden clogs, wearing wax masks with green glasses and curled moustaches.",
+   "In the afternoon they swap masks for towering hats of ostrich feathers, which can weigh 3 kg.",
+   "They throw oranges into the crowd. Catching one is good luck, and throwing one back is very bad manners."
+  ],
+  "h": {
+   "food": "Fries with mayonnaise, waffles and chocolate pralines",
+   "place": "A giant model of an iron atom, built for a 1958 world fair",
+   "person": "Hergé, who created the boy reporter Tintin"
+  },
+  "e": "Binche's carnival dates back to at least the 14th century. Only men born or living in the town may become a Gille, and they must follow strict rules: no drinking in the street while in costume, and the costume must never be worn outside the town. About 1,000 Gilles dance to drums from dawn until late at night. UNESCO listed it in 2003."
+ },
+ {
+  "k": "trinidad",
+  "reg": "Americas",
+  "f": "Trinidad and Tobago Carnival",
+  "aka": "'Mas', with J'ouvert at dawn",
+  "co": "Trinidad and Tobago",
+  "flag": "🇹🇹",
+  "when": "Monday and Tuesday before Lent",
+  "c": [
+   "It starts before sunrise on Monday, when revellers cover each other in paint, mud, oil and chocolate.",
+   "Giant masked figures on stilts up to 4 m tall stride through the crowd.",
+   "Bands playing drums hammered out of old oil barrels compete for a big prize."
+  ],
+  "h": {
+   "food": "Doubles (curried chickpeas in fried bread) and roti",
+   "place": "A natural lake of liquid asphalt, the biggest in the world",
+   "person": "Nicki Minaj, rapper, and Brian Lara, record-breaking cricketer"
+  },
+  "e": "Carnival here began with 18th-century French planters' masquerade balls. After slavery ended in 1838, freed Africans made it their own with drumming, calypso and satire. Today it is two days of street parades: J'ouvert at dawn on Monday, then 'pretty mas' on Tuesday, with bands of thousands in feathers and sequins. It inspired carnivals from London's Notting Hill to Toronto."
+ },
+ {
+  "k": "douz",
+  "reg": "Africa",
+  "f": "International Festival of the Sahara",
+  "aka": "in Douz",
+  "co": "Tunisia",
+  "flag": "🇹🇳",
+  "when": "Late December",
+  "c": [
+   "Held in a town known as 'the gateway to the dunes', it began in 1910 as a camel market.",
+   "Camel races, horse riding displays and greyhound-style hunting with fast desert dogs take place on the sand.",
+   "Nomads stage a traditional wedding on camelback, and poets compete in a contest of spoken verse."
+  ],
+  "h": {
+   "food": "Couscous, brik (crispy pastry with an egg inside) and harissa",
+   "place": "A huge Roman amphitheatre at El Jem, and a desert film set from Star Wars",
+   "person": "Hannibal, the general who crossed the Alps with elephants"
+  },
+  "e": "The festival celebrates the nomadic culture of the Mrazig tribes at the edge of the Grand Erg Oriental. It grew from a 1910 camel fair into a four-day event with camel races, horse displays, music and poetry. Tents fill the desert, and visitors come from across the world."
  }
 ]

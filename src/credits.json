@@ -354,10 +354,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Priests_carring_Tabots_for_Timkat_(25549852544).jpg"
  },
  "timkat-3": {
-  "title": "Timkat 2015 Washington 02.JPG",
-  "artist": "Gyrofrog",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Timkat_2015_Washington_02.JPG"
+  "title": "Fasilides Bath Timkat.JPG",
+  "artist": "Brian Dell Bdell555",
+  "lic": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fasilides_Bath_Timkat.JPG"
  },
  "durbar-1": {
   "title": "Durbar Festival 01.jpg",
@@ -558,10 +558,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:R%C3%BAgbrau%C3%B0_and_Flatbrau%C3%B0.jpg"
  },
  "norway-1": {
-  "title": "Trondheim bunad May 17.jpg",
-  "artist": "Sigmund",
-  "lic": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Trondheim_bunad_May_17.jpg"
+  "title": "Constitution Day parade passing by the Domus Bibliotheca and Domus Academica, University of Oslo - 20100517-02.jpg",
+  "artist": "Bjoertvedt.",
+  "lic": "CC BY-SA 3.0 no",
+  "page": "https://commons.wikimedia.org/wiki/File:Constitution_Day_parade_passing_by_the_Domus_Bibliotheca_and_Domus_Academica,_University_of_Oslo_-_20100517-02.jpg"
  },
  "norway-2": {
   "title": "Folketog-venting.jpg",
@@ -628,5 +628,95 @@
   "artist": "Mark Marathon",
   "lic": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_rail.jpg"
+ },
+ "naadam-1": {
+  "title": "Young Naadam Horse Racers in Mongolia - 2010.jpg",
+  "artist": "FischerFotos",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Young_Naadam_Horse_Racers_in_Mongolia_-_2010.jpg"
+ },
+ "naadam-2": {
+  "title": "Multionational servicemembers participate in a Naadam Festival during Khaan Quest 2016. (Image 1 of 6) 160603-N-WI365-009.jpg",
+  "artist": "Petty Officer 3rd Class Marc Castaneda",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Multionational_servicemembers_participate_in_a_Naadam_Festival_during_Khaan_Quest_2016._(Image_1_of_6)_160603-N-WI365-009.jpg"
+ },
+ "naadam-3": {
+  "title": "Mongolian Armed Forces share culture during KQ14 140627-M-UY849-097.jpg",
+  "artist": "Cpl. Alyssa N. Gunton",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mongolian_Armed_Forces_share_culture_during_KQ14_140627-M-UY849-097.jpg"
+ },
+ "kukeri-1": {
+  "title": "Surva Festival - Bulgarian Kukeri (Pernik, Bulgaria).jpg",
+  "artist": "Dachegraphy",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Surva_Festival_-_Bulgarian_Kukeri_(Pernik,_Bulgaria).jpg"
+ },
+ "kukeri-2": {
+  "title": "Surva festival Bulgaria 2023 07.jpg",
+  "artist": "Sjordanov",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Surva_festival_Bulgaria_2023_07.jpg"
+ },
+ "kukeri-3": {
+  "title": "Surva festival Bulgaria 2023 02.jpg",
+  "artist": "Sjordanov",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Surva_festival_Bulgaria_2023_02.jpg"
+ },
+ "binche-1": {
+  "title": "Gilles lors du Carnaval de Binche.jpg",
+  "artist": "Cyfray",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gilles_lors_du_Carnaval_de_Binche.jpg"
+ },
+ "binche-2": {
+  "title": "0 Binche - Les Gilles le jour du mardi gras (1).JPG",
+  "artist": "Jean-Pol GRANDMONT",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:0_Binche_-_Les_Gilles_le_jour_du_mardi_gras_(1).JPG"
+ },
+ "binche-3": {
+  "title": "Gille de Binche masqué, portrait.jpg",
+  "artist": "Henri Picot",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gille_de_Binche_masqu%C3%A9,_portrait.jpg"
+ },
+ "trinidad-1": {
+  "title": "Trinidad Carnival-4867.jpg",
+  "artist": "Idobi",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trinidad_Carnival-4867.jpg"
+ },
+ "trinidad-2": {
+  "title": "MoKo Jumbie.jpg",
+  "artist": "Abreauna",
+  "lic": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MoKo_Jumbie.jpg"
+ },
+ "trinidad-3": {
+  "title": "Trinidad Carnival-4859.jpg",
+  "artist": "Idobi",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trinidad_Carnival-4859.jpg"
+ },
+ "douz-1": {
+  "title": "Camels at Festival of the Sahara.jpg",
+  "artist": "McKay Savage",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Camels_at_Festival_of_the_Sahara.jpg"
+ },
+ "douz-2": {
+  "title": "Festival douz bousaadiya cheima fezzani.jpg",
+  "artist": "Cheima fezzani",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Festival_douz_bousaadiya_cheima_fezzani.jpg"
+ },
+ "douz-3": {
+  "title": "Festival Sahara Douz.JPG",
+  "artist": "Yamen",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Festival_Sahara_Douz.JPG"
  }
 }
