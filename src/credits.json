@@ -413,24 +413,6 @@
   "lic": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Minstrels_-_Cape_Town,_South_Africa_(4028590551).jpg"
  },
- "vivid-1": {
-  "title": "Vivid Sydney - Opera House sails (9003595568).jpg",
-  "artist": "Robyn Jay from Sydney, Australia",
-  "lic": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Vivid_Sydney_-_Opera_House_sails_(9003595568).jpg"
- },
- "vivid-2": {
-  "title": "Sydney Opera House - Vivid Light Festival (5781328944).jpg",
-  "artist": "MD111",
-  "lic": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Vivid_Light_Festival_(5781328944).jpg"
- },
- "vivid-3": {
-  "title": "Vivid Sydney - Opera House sails (9003506156).jpg",
-  "artist": "Robyn Jay from Sydney, Australia",
-  "lic": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Vivid_Sydney_-_Opera_House_sails_(9003506156).jpg"
- },
  "goroka2-1": {
   "title": "Mt Hagen Cultural Show PNG 2008.jpg",
   "artist": "Jialiang Gao (peace-on-earth.org)",
@@ -628,5 +610,23 @@
   "artist": "Axel Pettersson",
   "lic": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Majst%C3%A5ngsresning,_S%C3%A4tra_by,_2016.jpg"
+ },
+ "henley-1": {
+  "title": "Henley on todd bathtub.jpg",
+  "artist": "Mark Marathon",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_bathtub.jpg"
+ },
+ "henley-2": {
+  "title": "Henley on todd surf ski.jpg",
+  "artist": "Mark Marathon",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_surf_ski.jpg"
+ },
+ "henley-3": {
+  "title": "Henley on todd rail.jpg",
+  "artist": "Mark Marathon",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_rail.jpg"
  }
 }
