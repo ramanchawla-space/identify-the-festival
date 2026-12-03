@@ -384,57 +384,69 @@
   }
  },
  {
-  "k": "iceland",
-  "reg": "Europe",
-  "f": "Þorrablót",
-  "aka": "the midwinter feast of Þorri",
-  "co": "Iceland",
-  "flag": "🇮🇸",
-  "when": "Late January – February",
+  "k": "greenland",
+  "reg": "Americas",
+  "f": "National Day (Ullortuneq)",
+  "aka": "'the longest day', in Nuuk and every town",
+  "co": "Greenland (Kingdom of Denmark)",
+  "flag": "🇬🇱",
+  "when": "21 June",
   "c": [
-   "This midwinter feast is named after a month in the old calendar. It was revived in the 1800s by people proud of their old traditions.",
-   "The menu: boiled sheep's head, rams' testicles pickled in whey, and fermented shark that smells of ammonia.",
-   "It's washed down with a caraway schnapps nicknamed 'Black Death'."
+   "On the longest day of the year, crowds gather in small, colourful towns where the summer sun barely sets.",
+   "Women wear wide collars made of thousands of glass beads, sealskin shorts and tall white boots embroidered up to the thigh. Men wear crisp white anoraks.",
+   "Flags in red and white are raised, choirs sing, and families open their homes for 'kaffemik', serving coffee and cake to anyone who drops in."
   ],
   "h": {
-   "food": "Skyr, lamb soup and hot dogs from a famous harbour stand",
-   "place": "Þingvellir, where a parliament first met in 930 AD",
-   "person": "Vigdís Finnbogadóttir, the world's first democratically elected female president (1980)"
+   "food": "Suaasat (seal or caribou soup), dried fish and mattak (whale skin)",
+   "place": "An icefjord where icebergs the size of city blocks drift out to sea",
+   "person": "Knud Rasmussen, polar explorer who travelled by dog sled across the Arctic"
   },
-  "e": "Þorrablót was once a pagan midwinter sacrifice. It came back in the 19th century, and today it's a party held in community halls across the island. The food, þorramatur, comes from the days when every bit of the animal was kept through the long dark winter by souring, drying or fermenting it. Hákarl (fermented shark) is the famous dare.",
+  "e": "Greenland's National Day falls on the summer solstice; 'Ullortuneq' means 'the longest day'. It celebrates Greenlandic (Inuit) culture and self-government, which came into effect on this date in 2009. In Nuuk and every town, people gather for flag-raising, speeches, choirs and drum dancing in the national costume, whose beaded collars can take months to make. Then come the 'kaffemik' coffee parties at home.",
   "ci": {
-   "capital": "Reykjavík",
-   "lang": "Icelandic",
-   "pop": "About 390,000",
-   "cur": "Icelandic króna (kr)",
-   "fact": "It has no army. It is one of the few NATO members with no armed forces of its own."
+   "capital": "Nuuk",
+   "lang": "Greenlandic (Kalaallisut), plus Danish",
+   "pop": "About 56,000",
+   "cur": "Danish krone (kr)",
+   "fact": "It's the world's largest island, and about 80% of it is covered by ice."
   }
  },
  {
-  "k": "kenya",
+  "k": "gerewol",
   "reg": "Africa",
-  "f": "Lamu Cultural Festival",
-  "aka": "",
-  "co": "Kenya",
-  "flag": "🇰🇪",
-  "when": "November",
+  "f": "Gerewol, the Wodaabe beauty contest",
+  "aka": "held at the Cure Salée gathering, in In-Gall",
+  "co": "Niger",
+  "flag": "🇳🇪",
+  "when": "September (end of the rainy season)",
   "c": [
-   "In an island town with almost no cars, the star event is a donkey race along the waterfront.",
-   "Sailing boats with triangular sails race in the channel, and there are contests in poetry, henna painting and a traditional board game played with seeds.",
-   "The old town, with carved wooden doors and coral-stone houses, is on the UNESCO list and has been lived in for more than 700 years."
+   "At the end of the rainy season, nomadic cattle herders gather on the edge of a vast desert for days of dancing, trading and matchmaking.",
+   "Here it's the men who compete on looks. They paint their faces with yellow ochre, blacken their lips, and wear ostrich feathers, beads and tall hats.",
+   "Standing shoulder to shoulder, they roll their eyes and flash their teeth to show off how white they are, while young women choose the most handsome."
   ],
   "h": {
-   "food": "Ugali, nyama choma (grilled meat) and spiced chai",
-   "place": "The Maasai Mara and its Great Migration of wildebeest",
-   "person": "Wangari Maathai, the first African woman to win the Nobel Peace Prize (2004)"
+   "food": "Millet porridge, peanuts and kilishi (spicy sun-dried meat)",
+   "place": "The Ténéré desert, once home to the world's most isolated tree, until a truck knocked it down in 1973",
+   "person": "Hamani Diori, first president after independence from France in 1960"
   },
-  "e": "Lamu Old Town has been lived in for more than 700 years. Its coral-stone houses and carved wooden doors show a mix of African, Arab, Persian and Indian influences. The festival celebrates Swahili culture with dhow and donkey races, music, crafts and food. Thousands of donkeys still do most of the island's carrying.",
+  "e": "The Wodaabe are nomadic Fulani cattle herders of the Sahel. At Gerewol, young men spend hours on make-up and dress, then dance and sing for days, sometimes through the night. Tall bodies, white eyes and white teeth are the ideal of beauty, and the judges are young women, whose choice can lead to romance or marriage. One of the biggest gatherings is near In-Gall, during the Cure Salée, when herders bring their animals to the salty pastures after the rains.",
   "ci": {
-   "capital": "Nairobi",
-   "lang": "Swahili and English",
-   "pop": "About 56 million",
-   "cur": "Kenyan shilling (KSh)",
-   "fact": "The equator runs right across it, and its runners have won more Olympic and world marathon medals than almost anyone."
+   "capital": "Niamey",
+   "lang": "French (plus Hausa, Zarma, Fulfulde, Tamasheq and others)",
+   "pop": "About 27 million",
+   "cur": "West African CFA franc",
+   "fact": "About two-thirds of it lies in the Sahara."
+  },
+  "film": {
+   "src": "media/gerewol-film.mp4",
+   "fx": "dust",
+   "credits": [
+    {
+     "title": "Niger Foudouk Geerewol der Wodaabe Sept. 05-SD (extrait).webm",
+     "artist": "Syydehaas Basel, recut by Funke",
+     "lic": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Niger_Foudouk_Geerewol_der_Wodaabe_Sept._05-SD_(extrait).webm"
+    }
+   ]
   }
  },
  {

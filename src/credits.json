@@ -521,24 +521,6 @@
   "lic": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_(%22making_Rosewater%22)_-_Ghamsar-_Kashan-_Iran_07.jpg"
  },
- "iceland-1": {
-  "title": "Thorramatur.jpg",
-  "artist": "The blanz",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Thorramatur.jpg"
- },
- "iceland-2": {
-  "title": "Kopavogsblotid.jpg",
-  "artist": "Fannar182",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kopavogsblotid.jpg"
- },
- "iceland-3": {
-  "title": "Rúgbrauð and Flatbrauð.jpg",
-  "artist": "The blanz",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:R%C3%BAgbrau%C3%B0_and_Flatbrau%C3%B0.jpg"
- },
  "norway-1": {
   "title": "Constitution Day parade passing by the Domus Bibliotheca and Domus Academica, University of Oslo - 20100517-02.jpg",
   "artist": "Bjoertvedt.",
@@ -556,24 +538,6 @@
   "artist": "Bjoertvedt",
   "lic": "CC BY-SA 3.0 no",
   "page": "https://commons.wikimedia.org/wiki/File:Slottet_IMG_6069_rk_85500.JPG"
- },
- "kenya-1": {
-  "title": "Donkey Race (110).jpg",
-  "artist": "Antony Trivet",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Donkey_Race_(110).jpg"
- },
- "kenya-2": {
-  "title": "Boutres de Lamu.JPG",
-  "artist": "FredD",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Boutres_de_Lamu.JPG"
- },
- "kenya-3": {
-  "title": "Donkey Race (58).jpg",
-  "artist": "Antony Trivet",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Donkey_Race_(58).jpg"
  },
  "midsummer-1": {
   "title": "Midsommar Pole - Maypole in Sweden.jpg",
@@ -808,5 +772,41 @@
   "artist": "Sundaram Perumal",
   "lic": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Avaniyapuram_Jallikattu_13.jpg"
+ },
+ "gerewol-1": {
+  "title": "1997 276-18A Yaake demonstration.jpg",
+  "artist": "Dan Lundberg",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1997_276-18A_Yaake_demonstration.jpg"
+ },
+ "gerewol-2": {
+  "title": "1997 274-24 Gerewol.jpg",
+  "artist": "Dan Lundberg",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1997_274-24_Gerewol.jpg"
+ },
+ "gerewol-3": {
+  "title": "1997 274-29 Gerewol.jpg",
+  "artist": "Dan Lundberg",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1997_274-29_Gerewol.jpg"
+ },
+ "greenland-1": {
+  "title": "Nuuk National Day (Greenland, 21 June 2025) - 44.jpg",
+  "artist": "Bruno Rijsman",
+  "lic": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nuuk_National_Day_(Greenland,_21_June_2025)_-_44.jpg"
+ },
+ "greenland-2": {
+  "title": "Nuuk National Day (Greenland, 21 June 2025) - 31.jpg",
+  "artist": "Bruno Rijsman",
+  "lic": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nuuk_National_Day_(Greenland,_21_June_2025)_-_31.jpg"
+ },
+ "greenland-3": {
+  "title": "Greenland-national-day-celebrations-sisimiut.jpg",
+  "artist": "Algkalv (talk)",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Greenland-national-day-celebrations-sisimiut.jpg"
  }
 }
