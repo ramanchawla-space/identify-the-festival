@@ -1018,48 +1018,30 @@
   }
  },
  {
-  "k": "theyyam",
+  "k": "pongal",
   "reg": "Asia",
-  "f": "Theyyam",
-  "aka": "the dance of the gods",
+  "f": "Pongal (and Jallikattu bull-taming)",
+  "aka": "the Tamil harvest festival",
   "co": "India",
   "flag": "🇮🇳",
-  "when": "October – May (temple festival season)",
+  "when": "Mid-January (four days, around 14–17 January)",
   "c": [
-   "During the dry season, ordinary men, many of them labourers by day, are believed to become living gods for a single night.",
-   "Their faces are painted red, orange and black with rice paste and natural colours, and some headdresses tower several metres high.",
-   "Performers dance through the night to pounding drums. Some wear skirts of coconut fronds and flaming torches, and one fire god leaps into burning embers again and again."
+   "In mid-January, women rise before dawn to draw huge, intricate patterns of coloured rice powder outside their front doors.",
+   "New rice, milk and jaggery are boiled outdoors in a pot until it froths over the rim. Everyone cheers, because the overflow means a year of plenty.",
+   "On another day, cattle get painted horns and garlands. In village arenas, young men try to cling to the hump of a charging bull for as long as they can."
   ],
   "h": {
    "food": "Biryani, samosas and mango lassi",
    "place": "A 'Palace of the Winds' in the Pink City, with 953 little windows",
    "person": "Sachin Tendulkar, cricket's 'Little Master'"
   },
-  "e": "Theyyam is a ritual dance-theatre from the north of Kerala, in south-west India, with more than 400 forms. In village shrines and sacred groves, a performer spends hours being painted and dressed, then looks into a mirror and 'becomes' the deity. For that night, people of every caste come to the god for blessings and advice, even though the performers often come from communities that were once treated as low caste. The fiery Theechamundi theyyam is famous for throwing itself onto a mound of glowing embers.",
+  "e": "Pongal is the four-day harvest festival of Tamil Nadu, in south India, marking the start of the Tamil month of Thai. On the first day old things go on a bonfire. On the second, families cook the sweet rice dish that gives the festival its name and thank the sun for the harvest. The third day honours the cattle that work the fields, and the fourth is for visiting family. Jallikattu, the bull-taming sport held at this time, is described in Tamil poetry around 2,000 years old. A court ban on it sparked huge protests in 2017, and a new state law brought it back.",
   "ci": {
    "capital": "New Delhi",
    "lang": "Hindi and English (22 languages are officially recognised)",
    "pop": "About 1.45 billion, the most of any country",
    "cur": "Indian rupee (₹)",
    "fact": "Chess was invented here about 1,500 years ago, as a game called chaturanga."
-  },
-  "film": {
-   "src": "media/theyyam-film.mp4",
-   "fx": "embers",
-   "credits": [
-    {
-     "title": "Angakkulangara Bhagavathi Theyyam from Vishnumoorthy temple, Orie, Cheruvathur 05.webm",
-     "artist": "Athulvis",
-     "lic": "CC BY-SA 4.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Angakkulangara_Bhagavathi_Theyyam_from_Vishnumoorthy_temple,_Orie,_Cheruvathur_05.webm"
-    },
-    {
-     "title": "Angakkulangara Bhagavathi Theyyam from Vishnumoorthy temple, Orie, Cheruvathur 06.webm",
-     "artist": "Athulvis",
-     "lic": "CC BY-SA 4.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Angakkulangara_Bhagavathi_Theyyam_from_Vishnumoorthy_temple,_Orie,_Cheruvathur_06.webm"
-    }
-   ]
   }
  },
  {
