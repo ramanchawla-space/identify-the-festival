@@ -139,6 +139,9 @@
   .ansmodal.show{display:block;animation:fade .3s}
   .answerbox{position:relative;padding:14px 20px 12px;background:var(--paper);border:2px solid var(--ink)}
   .slide.showans .clips,.slide.showans .actions,.slide.showans .hintbox,.slide.showans .qsub{display:none}
+  /* hint open: photos shrink by the hint's height so photos, clues and hint all fit on screen */
+  .slide.showhint .polaroid .ph{max-height:calc(100vh - 470px - var(--sch,70px) - var(--hinth,120px));min-height:110px}
+  .slide.showhint .hintbox{margin-top:10px;padding:10px 14px}
   .slide.showans .polaroid .ph{max-height:calc(100vh - 300px - var(--sch,70px) - var(--ansh,320px));min-height:110px}
   .slide.showans .pstamp{width:104px;height:104px}
   .slide.showans .pstamp .fl{font-size:2.1rem}
@@ -354,6 +357,18 @@ const GAME = [
 "pop": "About 124 million",
 "cur": "Japanese yen (¥)",
 "fact": "A 2023 recount found Japan has 14,125 islands, about double the number long quoted."
+},
+"film": {
+"src": "media/nebuta-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "Aomori-nebuta-float-aug-2012.ogv",
+"artist": "Nesnad",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Aomori-nebuta-float-aug-2012.ogv"
+}
+]
 }
 },
 {
@@ -381,6 +396,24 @@ const GAME = [
 "pop": "About 1.41 billion",
 "cur": "Renminbi (yuan, ¥)",
 "fact": "The country is wide enough for five time zones, but it uses only one: Beijing time."
+},
+"film": {
+"src": "media/harbin-film.mp4",
+"fx": "snow",
+"credits": [
+{
+"title": "Ice and Snow World-Sculpture Festival 6.webm",
+"artist": "Techyan",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ice_and_Snow_World-Sculpture_Festival_6.webm"
+},
+{
+"title": "Ice and Snow World-Sculpture Festival 8.webm",
+"artist": "Techyan",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ice_and_Snow_World-Sculpture_Festival_8.webm"
+}
+]
 }
 },
 {
@@ -489,6 +522,24 @@ const GAME = [
 "pop": "About 280 million",
 "cur": "Indonesian rupiah (Rp)",
 "fact": "Made up of more than 17,000 islands, it's the world's largest country made entirely of islands."
+},
+"film": {
+"src": "media/ogoh-film.mp4",
+"fx": "embers",
+"credits": [
+{
+"title": "Festival Ogoh Ogoh Bali.webm",
+"artist": "Herryz",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Festival_Ogoh_Ogoh_Bali.webm"
+},
+{
+"title": "Ogoh Ogoh Festival Bali.webm",
+"artist": "Herryz",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ogoh_Ogoh_Festival_Bali.webm"
+}
+]
 }
 },
 {
@@ -543,6 +594,18 @@ const GAME = [
 "pop": "About 49 million",
 "cur": "Euro (€)",
 "fact": "Its national anthem, the Marcha Real, has no official words."
+},
+"film": {
+"src": "media/fallas-film.mp4",
+"fx": "embers",
+"credits": [
+{
+"title": "Mascletà Falles 2008.ogv",
+"artist": "Burjatoni",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Masclet%C3%A0_Falles_2008.ogv"
+}
+]
 }
 },
 {
@@ -597,6 +660,18 @@ const GAME = [
 "pop": "About 9.6 million",
 "cur": "Hungarian forint (Ft)",
 "fact": "Hungarian isn't related to its neighbours' languages. Its distant cousins are Finnish and Estonian."
+},
+"film": {
+"src": "media/busojaras-film.mp4",
+"fx": "snow",
+"credits": [
+{
+"title": "Carnival Coffin - Farsangi koporsó.webm",
+"artist": "Arkinessa",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Carnival_Coffin_-_Farsangi_kopors%C3%B3.webm"
+}
+]
 }
 },
 {
@@ -624,6 +699,18 @@ const GAME = [
 "pop": "About 68 million",
 "cur": "Euro (€)",
 "fact": "It's the most-visited country in the world, with about 100 million tourists a year."
+},
+"film": {
+"src": "media/menton-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "Fête du Citron. Corso des Fruits d'Or. 2020-02-23.webm",
+"artist": "Shesmax",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_du_Citron._Corso_des_Fruits_d%27Or._2020-02-23.webm"
+}
+]
 }
 },
 {
@@ -651,6 +738,18 @@ const GAME = [
 "pop": "About 10.6 million",
 "cur": "Swedish krona (kr)",
 "fact": "The 'right to roam' (allemansrätten) lets anyone walk and camp on most land, even private land."
+},
+"film": {
+"src": "media/midsummer-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "Midsommarafton, Trädgårdstorp Tullinge 2019.webm",
+"artist": "Holger.Ellgaard",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Midsommarafton,_Tr%C3%A4dg%C3%A5rdstorp_Tullinge_2019.webm"
+}
+]
 }
 },
 {
@@ -759,6 +858,18 @@ const GAME = [
 "pop": "About 12 million",
 "cur": "Boliviano (Bs)",
 "fact": "It has a navy even though it has no coastline. It trains on Lake Titicaca."
+},
+"film": {
+"src": "media/oruro-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "MORENADA ORURO.webm",
+"artist": "xomartabra",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:MORENADA_ORURO.webm"
+}
+]
 }
 },
 {
@@ -867,6 +978,18 @@ const GAME = [
 "pop": "About 230 million, the most in Africa",
 "cur": "Nigerian naira (₦)",
 "fact": "Its film industry, Nollywood, makes more films a year than Hollywood."
+},
+"film": {
+"src": "media/durbar-film.mp4",
+"fx": "dust",
+"credits": [
+{
+"title": "Durbar.webm",
+"artist": "Aminucrus",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Durbar.webm"
+}
+]
 }
 },
 {
@@ -894,6 +1017,24 @@ const GAME = [
 "pop": "About 37 million",
 "cur": "Moroccan dirham (DH)",
 "fact": "Fez has al-Qarawiyyin, founded in 859, often called the world's oldest university still running."
+},
+"film": {
+"src": "media/tbourida-film.mp4",
+"fx": "dust",
+"credits": [
+{
+"title": "La fantasia Tbourida.webm",
+"artist": "Solima arizo",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:La_fantasia_Tbourida.webm"
+},
+{
+"title": "La fantasia du maroc.webm",
+"artist": "Solima arizo",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:La_fantasia_du_maroc.webm"
+}
+]
 }
 },
 {
@@ -921,6 +1062,18 @@ const GAME = [
 "pop": "About 63 million",
 "cur": "South African rand (R)",
 "fact": "It's the only country with three capital cities: one for the government, one for parliament and one for the courts."
+},
+"film": {
+"src": "media/klopse-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "Kaapse Klopse.webm",
+"artist": "Bernard303",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Kaapse_Klopse.webm"
+}
+]
 }
 },
 {
@@ -975,6 +1128,30 @@ const GAME = [
 "pop": "About 10 million",
 "cur": "Papua New Guinean kina (K)",
 "fact": "With more than 800 languages, it's the most linguistically diverse country on Earth."
+},
+"film": {
+"src": "media/goroka2-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "Mt. Hagen Sing Sing video.webm",
+"artist": "https://www.flickr.com/photos/gails_pictures/",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mt._Hagen_Sing_Sing_video.webm"
+},
+{
+"title": "Mt Hagen Sing Sing.webm",
+"artist": "https://www.flickr.com/photos/gails_pictures/",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mt_Hagen_Sing_Sing.webm"
+},
+{
+"title": "Wigmen, All haircuts are saved and woven together to form these ever growing wigs..webm",
+"artist": "https://www.flickr.com/photos/gails_pictures/",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Wigmen,_All_haircuts_are_saved_and_woven_together_to_form_these_ever_growing_wigs..webm"
+}
+]
 }
 },
 {
@@ -1002,6 +1179,30 @@ const GAME = [
 "pop": "About 146 million",
 "cur": "Russian ruble (₽)",
 "fact": "It spans 11 time zones, more than any other country."
+},
+"film": {
+"src": "media/maslenitsa-film.mp4",
+"fx": "embers",
+"credits": [
+{
+"title": "Сжигание Масленицы 2021 по русской традиции 2H1A3051.webm",
+"artist": "Kora27",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B6%D0%B8%D0%B3%D0%B0%D0%BD%D0%B8%D0%B5_%D0%9C%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D1%8B_2021_%D0%BF%D0%BE_%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D1%82%D1%80%D0%B0%D0%B4%D0%B8%D1%86%D0%B8%D0%B8_2H1A3051.webm"
+},
+{
+"title": "Сжигание Масленицы 2021 по русской традиции 2H1A3112.webm",
+"artist": "Kora27",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B6%D0%B8%D0%B3%D0%B0%D0%BD%D0%B8%D0%B5_%D0%9C%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D1%8B_2021_%D0%BF%D0%BE_%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D1%82%D1%80%D0%B0%D0%B4%D0%B8%D1%86%D0%B8%D0%B8_2H1A3112.webm"
+},
+{
+"title": "Масленица 2021 в Санкт-Петербурге, Россия 2H1A4008.webm",
+"artist": "Kora27",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B0_2021_%D0%B2_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5,_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F_2H1A4008.webm"
+}
+]
 }
 },
 {
@@ -1042,7 +1243,31 @@ const GAME = [
 "place": "Rila Monastery, with its striped arches and painted walls",
 "person": "Hristo Stoichkov, Ballon d'Or-winning footballer (1994)"
 },
-"e": "Kukeri rituals are pre-Christian winter customs from across the Balkans. Masked men called kukeri go from house to house to chase away bad luck and bring health and good harvests. The Surva festival in Pernik, held since 1966, gathers more than 100 groups and around 6,000 performers. UNESCO listed the Surva customs of the Pernik region in 2015."
+"e": "Kukeri rituals are pre-Christian winter customs from across the Balkans. Masked men called kukeri go from house to house to chase away bad luck and bring health and good harvests. The Surva festival in Pernik, held since 1966, gathers more than 100 groups and around 6,000 performers. UNESCO listed the Surva customs of the Pernik region in 2015.",
+"film": {
+"src": "media/kukeri-film.mp4",
+"fx": "snow",
+"credits": [
+{
+"title": "Surva 2018 06.webm",
+"artist": "Спасимир",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Surva_2018_06.webm"
+},
+{
+"title": "Surva 2018 07.webm",
+"artist": "Спасимир",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Surva_2018_07.webm"
+},
+{
+"title": "Surva 2018 01.webm",
+"artist": "Spasimir Pilev",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Surva_2018_01.webm"
+}
+]
+}
 },
 {
 "k": "binche",
@@ -1062,7 +1287,19 @@ const GAME = [
 "place": "A giant model of an iron atom, built for a 1958 world fair",
 "person": "Hergé, who created the boy reporter Tintin"
 },
-"e": "Binche's carnival dates back to at least the 14th century. Only men born or living in the town may become a Gille, and they must follow strict rules: no drinking in the street while in costume, and the costume must never be worn outside the town. About 1,000 Gilles dance to drums from dawn until late at night. UNESCO listed it in 2003."
+"e": "Binche's carnival dates back to at least the 14th century. Only men born or living in the town may become a Gille, and they must follow strict rules: no drinking in the street while in costume, and the costume must never be worn outside the town. About 1,000 Gilles dance to drums from dawn until late at night. UNESCO listed it in 2003.",
+"film": {
+"src": "media/binche-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "Binche les gilles mardi au gras 2011.webm",
+"artist": "© Pierre André",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Binche_les_gilles_mardi_au_gras_2011.webm"
+}
+]
+}
 },
 {
 "k": "trinidad",
@@ -1102,7 +1339,25 @@ const GAME = [
 "place": "A huge Roman amphitheatre at El Jem, and a desert film set from Star Wars",
 "person": "Hannibal, the general who crossed the Alps with elephants"
 },
-"e": "The festival celebrates the nomadic culture of the Mrazig tribes at the edge of the Grand Erg Oriental. It grew from a 1910 camel fair into a four-day event with camel races, horse displays, music and poetry. Tents fill the desert, and visitors come from across the world."
+"e": "The festival celebrates the nomadic culture of the Mrazig tribes at the edge of the Grand Erg Oriental. It grew from a 1910 camel fair into a four-day event with camel races, horse displays, music and poetry. Tents fill the desert, and visitors come from across the world.",
+"film": {
+"src": "media/douz-film.mp4",
+"fx": "dust",
+"credits": [
+{
+"title": "Douz1.ogv",
+"artist": "Yamen",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Douz1.ogv"
+},
+{
+"title": "Douz Sahara International Festival.ogv",
+"artist": "Yamen",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Douz_Sahara_International_Festival.ogv"
+}
+]
+}
 },
 {
 "k": "hornbill",
@@ -1129,6 +1384,30 @@ const GAME = [
 "pop": "About 1.45 billion, the most of any country",
 "cur": "Indian rupee (₹)",
 "fact": "India makes more films each year than any other country: Bollywood plus big Tamil, Telugu and other film industries."
+},
+"film": {
+"src": "media/hornbill-film.mp4",
+"fx": "",
+"credits": [
+{
+"title": "Stories in motion.webm",
+"artist": "JyotiPN",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Stories_in_motion.webm"
+},
+{
+"title": "Folk dance of Nagaland.webm",
+"artist": "JyotiPN",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Folk_dance_of_Nagaland.webm"
+},
+{
+"title": "Tug of War.webm",
+"artist": "JyotiPN",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tug_of_War.webm"
+}
+]
 }
 },
 {
@@ -1213,7 +1492,6 @@ const GAME = [
 },
 "film": {
 "src": "media/theyyam-film.mp4",
-"poster": "media/theyyam-film.jpg",
 "fx": "embers",
 "credits": [
 {
@@ -1331,7 +1609,7 @@ function buildSlides(){
       </ul>
       <button class="act begin" id="beginBtn">✈ Start the World Tour</button>
       <button class="act" id="shuffleBtn" title="Deal the rounds in a new random order">🔀 Shuffle rounds</button>
-      <div class="foot">Version: 03 Dec 2026 19:06 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
+      <div class="foot">Version: 03 Dec 2026 19:39 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
     </div>`;
   stage.appendChild(intro);
 
@@ -1415,7 +1693,9 @@ function buildSlides(){
 }
 
 function slideEl(i){ return stage.querySelector(`.slide[data-i="${i}"]`); }
-function toggleHint(i){ const h=slideEl(i).querySelector('[data-hint]'); h.classList.toggle('show'); if(h.classList.contains('show')) sfx.clue(); }
+function toggleHint(i){ const s=slideEl(i), h=s.querySelector('[data-hint]'); h.classList.toggle('show'); const on=h.classList.contains('show');
+  s.classList.toggle('showhint',on); if(on){ fitHint(i); sfx.clue(); window.scrollTo({top:0}); } }
+function fitHint(i){ const s=slideEl(i), h=s&&s.querySelector('[data-hint].show'); if(h) s.style.setProperty('--hinth', (h.offsetHeight+10)+'px'); }
 function revealAnswer(i){
   const s=slideEl(i);
   const first=!revealed[i];
@@ -1431,7 +1711,7 @@ function revealAnswer(i){
 function closeAnswer(i){ const s=slideEl(i); s.querySelector('[data-ans]').classList.remove('show'); s.classList.remove('showans'); }
 /* measure the answer so the photos above it shrink just enough for everything to fit on screen */
 function fitAnswer(i){ const s=slideEl(i), a=s&&s.querySelector('[data-ans].show'); if(a) s.style.setProperty('--ansh', a.offsetHeight+'px'); }
-addEventListener('resize',()=>{ if(current>=0&&current<GAME.length) fitAnswer(current); });
+addEventListener('resize',()=>{ if(current>=0&&current<GAME.length){ fitAnswer(current); fitHint(current); } });
 function openLightbox(p){
   const img=p.querySelector('img'); if(!img) return;
   lightbox.innerHTML='';
@@ -1496,21 +1776,28 @@ function preloadFilm(i){ const q=GAME[i]; if(!q||!q.film||immersive.classList.co
 imm('again').onclick=()=>{ imm('end').classList.remove('on'); film.currentTime=0; film.volume=0; film.play().catch(()=>{}); fadeVolume(1,2500); };
 immersive.querySelectorAll('[data-imm-close]').forEach(b=>b.onclick=()=>closeFilm());
 imm('mute').onclick=()=>{ filmMuted=!filmMuted; film.muted=filmMuted; imm('mute').textContent=filmMuted?'🔇 Sound off':'🔊 Sound on'; };
-/* drifting embers/sparks over the film, so it feels like standing near the fire */
+/* a light particle layer over the film: rising embers near fire, falling snow in winter, drifting dust in the desert */
+const FX={
+  embers:{n:70, spawn:(W,H,y)=>({x:Math.random()*W,y:y??H+10,r:.8+Math.random()*2.2,vx:(Math.random()-.5)*.5,vy:-(.4+Math.random()*1.3),ph:Math.random()*6,life:0,max:220+Math.random()*260}),
+          col:a=>[`rgba(255,220,140,${a})`,`rgba(255,120,30,${a*.7})`,'rgba(255,60,0,0)'], glow:4, sway:.4, flick:true},
+  snow:  {n:110,spawn:(W,H,y)=>({x:Math.random()*W,y:y??-10,r:1+Math.random()*2.6,vx:(Math.random()-.5)*.4,vy:.5+Math.random()*1.1,ph:Math.random()*6,life:0,max:9e9}),
+          col:a=>[`rgba(255,255,255,${a*.95})`,`rgba(235,242,255,${a*.5})`,'rgba(235,242,255,0)'], glow:2.2, sway:.6, flick:false},
+  dust:  {n:60, spawn:(W,H,y)=>({x:y==null?-10:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,vx:.4+Math.random()*1.1,vy:(Math.random()-.5)*.25,ph:Math.random()*6,life:0,max:9e9}),
+          col:a=>[`rgba(255,226,180,${a*.55})`,`rgba(220,170,110,${a*.3})`,'rgba(220,170,110,0)'], glow:3, sway:.25, flick:false}
+};
 function startSparks(kind){
-  stopSparks(); if(!kind || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const dpr=devicePixelRatio||1; fxCanvas.width=innerWidth*dpr; fxCanvas.height=innerHeight*dpr; fx.setTransform(dpr,0,0,dpr,0,0);
-  const spawn=y=>({x:Math.random()*innerWidth,y:y??innerHeight+10,r:.8+Math.random()*2.2,vy:.4+Math.random()*1.3,vx:(Math.random()-.5)*.5,ph:Math.random()*6,life:0,max:220+Math.random()*260});
-  sparks=Array.from({length:70},()=>spawn(Math.random()*innerHeight));
+  stopSparks(); const P=FX[kind]; if(!P || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dpr=devicePixelRatio||1, W=innerWidth, H=innerHeight; fxCanvas.width=W*dpr; fxCanvas.height=H*dpr; fx.setTransform(dpr,0,0,dpr,0,0);
+  sparks=Array.from({length:P.n},()=>P.spawn(W,H,Math.random()*H));
   const step=()=>{
-    fx.clearRect(0,0,innerWidth,innerHeight);
+    fx.clearRect(0,0,W,H);
     for(const s of sparks){
-      s.life++; s.ph+=.05; s.y-=s.vy; s.x+=s.vx+Math.sin(s.ph)*.4;
-      const a=Math.max(0,Math.min(1,s.life/40))*Math.max(0,1-s.life/s.max)*(.6+.4*Math.sin(s.ph*3));
-      const g=fx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*4);
-      g.addColorStop(0,`rgba(255,220,140,${a})`); g.addColorStop(.35,`rgba(255,120,30,${a*.7})`); g.addColorStop(1,'rgba(255,60,0,0)');
-      fx.fillStyle=g; fx.beginPath(); fx.arc(s.x,s.y,s.r*4,0,Math.PI*2); fx.fill();
-      if(s.life>s.max||s.y<-20) Object.assign(s,spawn());
+      s.life++; s.ph+=.05; s.y+=s.vy; s.x+=s.vx+Math.sin(s.ph)*P.sway;
+      let a=Math.min(1,s.life/40); if(s.max<9e9) a*=Math.max(0,1-s.life/s.max); if(P.flick) a*=(.6+.4*Math.sin(s.ph*3));
+      const [c0,c1,c2]=P.col(a), g=fx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*P.glow);
+      g.addColorStop(0,c0); g.addColorStop(.35,c1); g.addColorStop(1,c2);
+      fx.fillStyle=g; fx.beginPath(); fx.arc(s.x,s.y,s.r*P.glow,0,Math.PI*2); fx.fill();
+      if(s.life>s.max||s.y<-20||s.y>H+20||s.x>W+20||s.x<-30) Object.assign(s,P.spawn(W,H));
     }
     fxRAF=requestAnimationFrame(step);
   };
