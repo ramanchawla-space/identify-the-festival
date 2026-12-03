@@ -134,12 +134,18 @@
   .hitem b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 
   /* answer */
-  /* answer: a centred card that always fits inside the screen (no scrolling) */
-  .ansmodal{display:none;position:fixed;inset:0;z-index:80;background:rgba(30,22,10,.6);backdrop-filter:blur(3px);padding:20px;place-items:center}
-  .ansmodal.show{display:grid;animation:fade .3s}
-  .answerbox{position:relative;width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:18px 22px 16px;background:var(--paper);border:2px solid var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45)}
-  .ans-close{position:absolute;top:10px;right:12px;cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:3px;font-weight:700;color:var(--ink2);padding:3px 9px;font-size:.8rem}
-  .ans-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  /* answer: replaces the clues under the photos; photos shrink so photos + answer fit on one screen */
+  .ansmodal{display:none;margin-top:12px}
+  .ansmodal.show{display:block;animation:fade .3s}
+  .answerbox{position:relative;padding:14px 20px 12px;background:var(--paper);border:2px solid var(--ink)}
+  .slide.showans .clips,.slide.showans .actions,.slide.showans .hintbox,.slide.showans .qsub{display:none}
+  .slide.showans .polaroid .ph{max-height:calc(100vh - 300px - var(--sch,70px) - var(--ansh,320px));min-height:110px}
+  .slide.showans .pstamp{width:104px;height:104px}
+  .slide.showans .pstamp .fl{font-size:2.1rem}
+  .slide.showans .ans-cols{margin-top:8px}
+  .slide.showans .ans-cols p{font-size:.92rem;line-height:1.45}
+  .ans-close{display:none;position:absolute;top:10px;right:12px;cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:3px;font-weight:700;color:var(--ink2);padding:3px 9px;font-size:.8rem}
+  .ans-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
   .ans-foot .credits{margin:0 auto 0 0}
   @media (max-height:760px){ .pstamp{width:100px;height:100px} .pstamp .fl{font-size:2rem} .ans-cols{margin-top:8px} .ans-cols p{font-size:.88rem;line-height:1.42} }
   .ans-top{display:flex;align-items:center;gap:22px}
@@ -199,6 +205,11 @@
   .imm-end.on{display:grid;animation:fade .5s}
   .imm-end div{display:flex;gap:12px}
   .imm-end .imm-btn{font-size:1rem;padding:10px 18px}
+  .imm-status{position:absolute;left:0;right:0;bottom:calc(max(9vh,54px) + 18px);z-index:4;text-align:center;font-family:"Special Elite",monospace;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;color:#c9a227;opacity:0;transition:opacity .4s}
+  .imm-status.on{opacity:1;animation:pulse 1.6s infinite}
+  .imm-play{position:absolute;inset:0;z-index:6;display:none;place-items:center}
+  .imm-play.on{display:grid}
+  .imm-play button{cursor:pointer;font-family:"Playfair Display",serif;font-weight:900;font-size:1.6rem;color:#16110b;background:#f3ecdc;border:none;border-radius:999px;padding:18px 34px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 
   /* countdown drama */
   .timer.warn .dial b{animation:tickpop 1s infinite}
@@ -303,6 +314,8 @@
   <canvas></canvas>
   <div class="bar t"><span class="imm-tag" data-imm-tag>▶ Step Inside</span><span class="imm-clock" data-imm-clock></span><button class="imm-btn" data-imm-mute>🔊 Sound on</button><button class="imm-btn" data-imm-close>✕ Leave (Esc)</button></div>
   <div class="imm-title" data-imm-title><div><b>Step inside…</b><span>🎧 Turn the sound up</span></div></div>
+  <div class="imm-status" data-imm-status>Loading the film…</div>
+  <div class="imm-play" data-imm-play><button>▶ Play the film</button></div>
   <div class="imm-end" data-imm-end><div><button class="imm-btn" data-imm-again>↺ Watch again</button><button class="imm-btn" data-imm-close>Back to the clues ›</button></div></div>
   <div class="bar b">You are in the crowd. Where in the world are you?</div>
   <div class="imm-prog" data-imm-prog></div>
@@ -1318,7 +1331,7 @@ function buildSlides(){
       </ul>
       <button class="act begin" id="beginBtn">✈ Start the World Tour</button>
       <button class="act" id="shuffleBtn" title="Deal the rounds in a new random order">🔀 Shuffle rounds</button>
-      <div class="foot">Version: 03 Dec 2026 18:51 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
+      <div class="foot">Version: 03 Dec 2026 19:06 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
     </div>`;
   stage.appendChild(intro);
 
@@ -1363,7 +1376,7 @@ function buildSlides(){
           </div>
           <div class="ans-foot">
             ${creditsHTML(q)}
-            <button class="act" data-a="close">✕ Back to photos</button>
+            <button class="act" data-a="close">↩ Back to clues</button>
             <button class="act clue" data-a="next">${i===GAME.length-1?'Final Scores ›':'Next Round ›'}</button>
           </div>
         </div></div>
@@ -1373,7 +1386,6 @@ function buildSlides(){
     s.querySelector('[data-a="answer"]').onclick=()=>revealAnswer(i);
     s.querySelectorAll('[data-a="close"]').forEach(b=>b.onclick=()=>closeAnswer(i));
     s.querySelector('[data-a="next"]').onclick=()=>nextBtn.click();
-    s.querySelector('[data-ans]').onclick=e=>{ if(e.target.matches('.ansmodal')) closeAnswer(i); };
     if(q.film) s.querySelector('[data-a="watch"]').onclick=()=>openFilm(i);
     s.querySelectorAll('.polaroid').forEach(p=>p.onclick=()=>openLightbox(p));
   });
@@ -1409,14 +1421,17 @@ function revealAnswer(i){
   const first=!revealed[i];
   s.classList.add('revealed');
   revealed[i]=true;
-  s.querySelector('[data-ans]').classList.add('show');
+  s.querySelector('[data-ans]').classList.add('show'); s.classList.add('showans'); fitAnswer(i); window.scrollTo({top:0});
   stopTimer(); markDots();
   s.querySelector('[data-fb]').textContent='';
   s.classList.remove('urgent','timesup');
   if(first){ sfx.stamp(); setTimeout(sfx.fanfare,250); setTimeout(()=>confetti(s.querySelector('.pstamp')),120); }
   closeFilm(true);
 }
-function closeAnswer(i){ slideEl(i).querySelector('[data-ans]').classList.remove('show'); }
+function closeAnswer(i){ const s=slideEl(i); s.querySelector('[data-ans]').classList.remove('show'); s.classList.remove('showans'); }
+/* measure the answer so the photos above it shrink just enough for everything to fit on screen */
+function fitAnswer(i){ const s=slideEl(i), a=s&&s.querySelector('[data-ans].show'); if(a) s.style.setProperty('--ansh', a.offsetHeight+'px'); }
+addEventListener('resize',()=>{ if(current>=0&&current<GAME.length) fitAnswer(current); });
 function openLightbox(p){
   const img=p.querySelector('img'); if(!img) return;
   lightbox.innerHTML='';
@@ -1443,12 +1458,19 @@ function openFilm(i){
   immersive.className='show'; immersive.setAttribute('aria-hidden','false');
   imm('tag').textContent=`▶ Step Inside · Round ${i+1}`;
   imm('end').classList.remove('on'); imm('prog').style.width='0';
-  film.src=q.film.src; film.poster=''; film.currentTime=0; film.volume=0;
+  if(!film.src.endsWith(q.film.src)){ film.src=q.film.src; }
+  film.preload='auto'; film.volume=0; try{ film.currentTime=0; }catch(e){}
   filmMuted=muted; film.muted=filmMuted; imm('mute').textContent=filmMuted?'🔇 Sound off':'🔊 Sound on';
+  imm('play').classList.remove('on');
+  imm('status').textContent='Loading the film…'; imm('status').classList.toggle('on', film.readyState<3);
   requestAnimationFrame(()=>immersive.classList.add('open'));           // cinema bars slide in
   imm('title').classList.add('on');
+  /* play() must be called inside the click itself, or Safari (and sometimes Chrome) blocks the sound */
+  const started=film.play();
+  const reveal=()=>{ if(filmRound!==i) return; try{ film.currentTime=0; }catch(e){} immersive.classList.add('playing'); fadeVolume(1,3500); };
+  if(started&&started.then) started.then(()=>filmTimers.push(setTimeout(reveal,1500))).catch(()=>{ if(filmRound!==i) return; film.pause(); imm('status').classList.remove('on'); imm('play').classList.add('on'); });
+  else filmTimers.push(setTimeout(reveal,1500));
   filmTimers.push(setTimeout(()=>{ imm('title').classList.remove('on'); }, 1900));
-  filmTimers.push(setTimeout(()=>{ immersive.classList.add('playing'); film.play().catch(()=>{}); fadeVolume(1,3500); }, 1500));
   startSparks(q.film.fx);
   const tick=()=>{ const d=slideEl(i).querySelector('[data-timer] .dial b'), w=slideEl(i).querySelector('[data-timer]');
     const c=imm('clock'); c.textContent=revealed[i]?'':'⏱ '+d.textContent; c.classList.toggle('warn',w.classList.contains('warn')); };
@@ -1457,13 +1479,20 @@ function openFilm(i){
 function closeFilm(instant){
   if(!immersive.classList.contains('show')) return;
   filmTimers.forEach(clearTimeout); filmTimers=[]; clearInterval(clockId);
-  const finish=()=>{ film.pause(); film.removeAttribute('src'); film.load(); immersive.className=''; immersive.setAttribute('aria-hidden','true');
+  const finish=()=>{ film.pause(); try{ film.currentTime=0; }catch(e){} immersive.className=''; imm('status').classList.remove('on'); imm('status').style.animation=''; imm('play').classList.remove('on'); immersive.setAttribute('aria-hidden','true');
     stopSparks(); imm('title').classList.remove('on'); filmRound=-1; };
   if(instant) return finish();
   immersive.classList.remove('open','playing'); fadeVolume(0,700,finish);
 }
 film.addEventListener('timeupdate',()=>{ if(film.duration) imm('prog').style.width=(film.currentTime/film.duration*100)+'%'; });
 film.addEventListener('ended',()=>{ imm('end').classList.add('on'); });
+film.addEventListener('waiting',()=>{ if(filmRound>=0){ imm('status').textContent='Loading the film…'; imm('status').classList.add('on'); } });
+film.addEventListener('playing',()=>imm('status').classList.remove('on'));
+film.addEventListener('canplay',()=>{ if(!film.paused) imm('status').classList.remove('on'); });
+film.addEventListener('error',()=>{ if(filmRound<0) return; imm('status').textContent='The film could not load. Check the internet connection, then try again.'; imm('status').classList.add('on'); imm('status').style.animation='none'; });
+imm('play').querySelector('button').onclick=()=>{ imm('play').classList.remove('on'); film.currentTime=0; film.volume=0; film.play().then(()=>{ immersive.classList.add('playing'); fadeVolume(1,2500); }).catch(()=>imm('play').classList.add('on')); };
+/* start downloading a round's film as soon as the round is on screen, so it is ready when someone clicks */
+function preloadFilm(i){ const q=GAME[i]; if(!q||!q.film||immersive.classList.contains('show')) return; if(!film.src.endsWith(q.film.src)){ film.preload='auto'; film.src=q.film.src; film.load(); } }
 imm('again').onclick=()=>{ imm('end').classList.remove('on'); film.currentTime=0; film.volume=0; film.play().catch(()=>{}); fadeVolume(1,2500); };
 immersive.querySelectorAll('[data-imm-close]').forEach(b=>b.onclick=()=>closeFilm());
 imm('mute').onclick=()=>{ filmMuted=!filmMuted; film.muted=filmMuted; imm('mute').textContent=filmMuted?'🔇 Sound off':'🔊 Sound on'; };
@@ -1521,7 +1550,7 @@ function startTimer(i){
 
 /* ---------- navigation ---------- */
 function showSlide(i){
-  stopTimer(); closeFilm(true); stage.querySelectorAll('[data-ans].show').forEach(m=>m.classList.remove('show')); current=i;
+  stopTimer(); closeFilm(true); stage.querySelectorAll('[data-ans].show').forEach(m=>m.classList.remove('show')); stage.querySelectorAll('.slide.showans').forEach(x=>x.classList.remove('showans')); current=i;
   try{ history.replaceState(null,'', i>=0&&i<GAME.length ? '#r'+(i+1) : location.pathname); }catch(e){}
   const isIntro=i===-1, isTally=i===GAME.length;
   stage.querySelectorAll('.slide').forEach(s=>s.classList.toggle('active',+s.dataset.i===i));
@@ -1532,7 +1561,7 @@ function showSlide(i){
   progress.textContent= isIntro ? 'Instructions' : isTally ? 'Final Scores' : `Round ${i+1} / ${GAME.length}`;
   document.getElementById('scorecard').classList.toggle('tally-mode',isTally);
   if(isTally){ renderTally(); setTimeout(()=>{ sfx.fanfare(); confetti(document.getElementById('winnerName')); }, 300+players.length*180); }
-  if(i>=0 && i<GAME.length) startTimer(i);
+  if(i>=0 && i<GAME.length){ startTimer(i); preloadFilm(i); }
   markDots();
   window.scrollTo({top:0});
 }
