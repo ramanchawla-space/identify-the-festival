@@ -134,8 +134,14 @@
   .hitem b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 
   /* answer */
-  .answerbox{display:none;margin-top:14px;padding:16px 18px;background:var(--paper);border:2px solid var(--ink)}
-  .answerbox.show{display:block;animation:fade .3s}
+  /* answer: a centred card that always fits inside the screen (no scrolling) */
+  .ansmodal{display:none;position:fixed;inset:0;z-index:80;background:rgba(30,22,10,.6);backdrop-filter:blur(3px);padding:20px;place-items:center}
+  .ansmodal.show{display:grid;animation:fade .3s}
+  .answerbox{position:relative;width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:18px 22px 16px;background:var(--paper);border:2px solid var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+  .ans-close{position:absolute;top:10px;right:12px;cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:3px;font-weight:700;color:var(--ink2);padding:3px 9px;font-size:.8rem}
+  .ans-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .ans-foot .credits{margin:0 auto 0 0}
+  @media (max-height:760px){ .pstamp{width:100px;height:100px} .pstamp .fl{font-size:2rem} .ans-cols{margin-top:8px} .ans-cols p{font-size:.88rem;line-height:1.42} }
   .ans-top{display:flex;align-items:center;gap:22px}
   .pstamp{flex:none;width:132px;height:132px;border-radius:50%;border:4px double var(--red);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;
     transform:rotate(-8deg);text-align:center;animation:slam .45s cubic-bezier(.2,1.6,.4,1);background:rgba(255,255,255,.35)}
@@ -164,6 +170,35 @@
   .credits summary{cursor:pointer}
   .credits a{color:var(--muted)}
   .credits ol{margin:6px 0 0;padding-left:18px}
+
+  /* ---------- Step Inside: full-screen film of the festival ---------- */
+  .act.watch{background:#16110b;color:#fff;border-color:#16110b;box-shadow:2px 2px 0 var(--red)}
+  .act.watch:hover{background:#000}
+  #immersive{position:fixed;inset:0;z-index:150;background:#000;display:none;overflow:hidden;color:#f3ecdc;font-family:Inter,sans-serif}
+  #immersive.show{display:block}
+  #immersive video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity 1.8s ease}
+  #immersive.playing video{opacity:1;animation:dolly 40s linear forwards}
+  @keyframes dolly{from{transform:scale(1.03)}to{transform:scale(1.13)}}
+  #immersive .vign{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 42%,rgba(0,0,0,.8) 100%)}
+  #immersive canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen}
+  #immersive .bar{position:absolute;left:0;right:0;height:max(9vh,54px);background:#000;z-index:3;transition:transform 1.3s cubic-bezier(.6,0,.2,1);display:flex;align-items:center;gap:14px;padding:0 3vw}
+  #immersive .bar.t{top:0;transform:translateY(-100%)}
+  #immersive .bar.b{bottom:0;transform:translateY(100%);justify-content:center;font-family:"Special Elite",monospace;font-size:.8rem;letter-spacing:.14em;color:#9c907a;text-transform:uppercase}
+  #immersive.open .bar{transform:none}
+  .imm-tag{font-family:"Special Elite",monospace;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:#c9a227;margin-right:auto}
+  .imm-clock{font-family:"Playfair Display",serif;font-weight:900;font-size:1.25rem;min-width:62px;text-align:right}
+  .imm-clock.warn{color:var(--red2);animation:pulse 1s infinite}
+  .imm-btn{cursor:pointer;background:transparent;color:#f3ecdc;border:1px solid rgba(243,236,220,.35);border-radius:3px;padding:6px 12px;font-weight:700;font-size:.85rem}
+  .imm-btn:hover{background:rgba(243,236,220,.12)}
+  .imm-title{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+  .imm-title.on{opacity:1}
+  .imm-title b{display:block;font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:.02em;text-shadow:0 3px 30px #000}
+  .imm-title span{display:block;margin-top:10px;font-family:"Special Elite",monospace;letter-spacing:.2em;text-transform:uppercase;font-size:.9rem;color:#c9a227}
+  .imm-prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#c9a227,var(--red2));z-index:5}
+  .imm-end{position:absolute;inset:0;z-index:4;display:none;place-items:center;background:rgba(0,0,0,.55)}
+  .imm-end.on{display:grid;animation:fade .5s}
+  .imm-end div{display:flex;gap:12px}
+  .imm-end .imm-btn{font-size:1rem;padding:10px 18px}
 
   /* countdown drama */
   .timer.warn .dial b{animation:tickpop 1s infinite}
@@ -262,42 +297,25 @@
 </div>
 
 <div id="lightbox"></div>
+<div id="immersive" aria-hidden="true">
+  <video playsinline preload="none"></video>
+  <div class="vign"></div>
+  <canvas></canvas>
+  <div class="bar t"><span class="imm-tag" data-imm-tag>▶ Step Inside</span><span class="imm-clock" data-imm-clock></span><button class="imm-btn" data-imm-mute>🔊 Sound on</button><button class="imm-btn" data-imm-close>✕ Leave (Esc)</button></div>
+  <div class="imm-title" data-imm-title><div><b>Step inside…</b><span>🎧 Turn the sound up</span></div></div>
+  <div class="imm-end" data-imm-end><div><button class="imm-btn" data-imm-again>↺ Watch again</button><button class="imm-btn" data-imm-close>Back to the clues ›</button></div></div>
+  <div class="bar b">You are in the crowd. Where in the world are you?</div>
+  <div class="imm-prog" data-imm-prog></div>
+</div>
 
 <script>
 /* =========================================================================
-   ROUNDS: 35 festivals, 35 different countries (no country appears twice).
+   ROUNDS: 35 festivals from 32 countries (Australia and India appear more than once, never back to back).
    k: key (photos are media/<k>-1.jpg … -3.jpg) · f: festival · aka: also known as · co: country
    c: three clues, all shown from the start · h: country hint (food / landmark / famous person)
    e: the story of the festival · reg: region (used to vary the shuffle)
    ========================================================================= */
 const GAME = [
-{
-"k": "holi",
-"reg": "Asia",
-"f": "Holi",
-"aka": "the Festival of Colours",
-"co": "India",
-"flag": "🇮🇳",
-"when": "March (full moon of Phalguna)",
-"c": [
-"It falls on a full moon at the end of winter. The night before, bonfires burn an effigy of a demoness.",
-"In one town, women playfully beat men with wooden sticks while the men hide behind shields.",
-"The coloured powders thrown were traditionally made from crushed flowers, turmeric and other plants."
-],
-"h": {
-"food": "Masala dosa, butter chicken and a cup of spiced chai",
-"place": "A white marble mausoleum in Agra, built by an emperor for his wife",
-"person": "Mahatma Gandhi, who led a 1930 march to the sea to make salt"
-},
-"e": "Holi celebrates the arrival of spring and the triumph of good over evil: the boy Prahlad survived the fire, and Holika burned. It also honours the playful love of Krishna and Radha, which is why Mathura and Vrindavan celebrate for more than a week. For one day, rank and age don't count. Strangers, neighbours and grandparents all end up covered in colour.",
-"ci": {
-"capital": "New Delhi",
-"lang": "Hindi and English (22 languages are officially recognised)",
-"pop": "About 1.45 billion, the most of any country",
-"cur": "Indian rupee (₹)",
-"fact": "India makes more films each year than any other country: Bollywood plus big Tamil, Telugu and other film industries."
-}
-},
 {
 "k": "nebuta",
 "reg": "Asia",
@@ -407,33 +425,6 @@ const GAME = [
 }
 },
 {
-"k": "songkran",
-"reg": "Asia",
-"f": "Songkran",
-"aka": "the Water Festival",
-"co": "Thailand",
-"flag": "🇹🇭",
-"when": "13–15 April",
-"c": [
-"It's the traditional New Year, held in mid-April, the hottest time of the year.",
-"It began with gently pouring scented water over elders' hands to ask for blessings. Today it means super-soakers and buckets thrown from pickup trucks.",
-"UNESCO added it to its heritage list in 2023. In one walled city, the old moat becomes a never-ending refill station."
-],
-"h": {
-"food": "Pad thai, green curry and mango sticky rice",
-"place": "Wat Arun, the 'Temple of Dawn', on the Chao Phraya River",
-"person": "King Bhumibol Adulyadej, who reigned for 70 years (1946–2016)"
-},
-"e": "Songkran comes from a Sanskrit word meaning 'passing', as the sun moves into Aries. Families clean their homes, visit temples and pour water over the hands of elders to ask for blessings. The friendly splashing turned into a nationwide water fight, and Chiang Mai's moat and Bangkok's Silom Road are its most famous battlegrounds.",
-"ci": {
-"capital": "Bangkok",
-"lang": "Thai",
-"pop": "About 66 million",
-"cur": "Thai baht (฿)",
-"fact": "It's the only country in Southeast Asia never colonised by a European power."
-}
-},
-{
 "k": "perahera",
 "reg": "Asia",
 "f": "Esala Perahera",
@@ -515,87 +506,6 @@ const GAME = [
 }
 },
 {
-"k": "chingay",
-"reg": "Asia",
-"f": "Chingay Parade",
-"aka": "",
-"co": "Singapore",
-"flag": "🇸🇬",
-"when": "February (Chinese New Year)",
-"c": [
-"It was first held in 1973, after firecrackers were banned, to keep the New Year spirit going.",
-"Its name comes from words meaning 'the art of costume and masquerade'.",
-"Floats, stilt-walkers, acrobats and thousands of performers from every community parade under fireworks."
-],
-"h": {
-"food": "Hainanese chicken rice, chilli crab and laksa",
-"place": "A hotel with a 'surfboard' sky park across three towers, and a half-lion, half-fish statue",
-"person": "Lee Kuan Yew, prime minister for 31 years"
-},
-"e": "Chingay is the country's biggest street parade. It has floats, dragons, stilt walkers and thousands of performers from every community. It started with Chinese New Year processions and grew into a celebration of multicultural life.",
-"ci": {
-"capital": "Singapore (a city-state)",
-"lang": "English, Malay, Mandarin and Tamil",
-"pop": "About 6 million",
-"cur": "Singapore dollar (S$)",
-"fact": "Selling chewing gum has been banned since 1992 (medical gum has been allowed since 2004)."
-}
-},
-{
-"k": "golab",
-"reg": "Asia",
-"f": "Golabgiri (Rosewater Festival)",
-"aka": "in Qamsar, near Kashan",
-"co": "Iran",
-"flag": "🇮🇷",
-"when": "May",
-"c": [
-"Every May, before sunrise, families pick fragrant Damask roses in a mountain village, then distil them in copper pots.",
-"Tradition says some of the village's rosewater is sent abroad every year to wash one of the world's holiest buildings.",
-"The village is near an old city famous for its carpets and a historic garden on the UNESCO list."
-],
-"h": {
-"food": "Saffron rice with tahdig (the crispy crust), kebabs and pistachios",
-"place": "Persepolis, ceremonial capital of Darius the Great",
-"person": "Cyrus the Great, whose clay cylinder is called one of the first declarations of rights"
-},
-"e": "Golabgiri means 'taking the rosewater'. It's an ancient harvest celebration in Qamsar and the villages around Kashan. Petals are picked at dawn, while their scent is strongest, then steamed in copper pots (deegs) to make rosewater for sweets, tea, perfume and prayer. Visitors come from across the country for the scent alone.",
-"ci": {
-"capital": "Tehran",
-"lang": "Persian (Farsi)",
-"pop": "About 90 million",
-"cur": "Iranian rial (prices are often quoted in tomans)",
-"fact": "Its New Year, Nowruz, starts at the exact second of the spring equinox."
-}
-},
-{
-"k": "akre",
-"reg": "Asia",
-"f": "Newroz in Akre",
-"aka": "the Kurdish New Year fire festival",
-"co": "Iraq (Kurdistan Region)",
-"flag": "🇮🇶",
-"when": "20–21 March",
-"c": [
-"On the eve of the spring equinox, thousands climb the mountain behind a small town and light up its slopes with torches and fires.",
-"The fire remembers a legendary blacksmith who overthrew a tyrant king and lit bonfires to spread the news.",
-"Millions celebrate the same fire-lit new year across a wide region, and this little town calls itself its capital."
-],
-"h": {
-"food": "Masgouf (grilled river carp), dolma and kleicha date cookies",
-"place": "The Ziggurat of Ur, more than 4,000 years old",
-"person": "Hammurabi, the Babylonian king who wrote one of the first law codes"
-},
-"e": "Newroz (Nowruz) means 'new day'. Akre (Aqrah) is known as the capital of Newroz: on the night of 20 March, torch-bearers climb the mountain and fireworks burst over the town. The next day, people in traditional Kurdish clothes go out for picnics and dancing to welcome spring.",
-"ci": {
-"capital": "Baghdad",
-"lang": "Arabic and Kurdish",
-"pop": "About 46 million",
-"cur": "Iraqi dinar",
-"fact": "Ancient Mesopotamia here gave the world one of the earliest writing systems, cuneiform, around 3200 BC."
-}
-},
-{
 "k": "fallas",
 "reg": "Europe",
 "f": "Las Fallas",
@@ -620,60 +530,6 @@ const GAME = [
 "pop": "About 49 million",
 "cur": "Euro (€)",
 "fact": "Its national anthem, the Marcha Real, has no official words."
-}
-},
-{
-"k": "venice",
-"reg": "Europe",
-"f": "Carnival of Venice",
-"aka": "Carnevale di Venezia",
-"co": "Italy",
-"flag": "🇮🇹",
-"when": "February (before Lent)",
-"c": [
-"Masks once let people hide their social class. The long-beaked 'plague doctor' and a plain white face mask are classics.",
-"It opens with the 'Flight of the Angel', when a performer glides down a cable from a bell tower.",
-"It faded after the city's 1,000-year-old republic fell in 1797, and came back to life in 1979."
-],
-"h": {
-"food": "Pizza, risotto and gelato",
-"place": "A famously leaning bell tower in Pisa",
-"person": "Leonardo da Vinci"
-},
-"e": "Venice's Carnival dates back to at least the 13th century. Behind a mask, a noble and a servant could gamble, flirt and gossip as equals. The lagoon city still has mask-makers' workshops, a contest for the most beautiful mask, and costumed figures posing beside gondolas on St Mark's Square.",
-"ci": {
-"capital": "Rome",
-"lang": "Italian",
-"pop": "About 59 million",
-"cur": "Euro (€)",
-"fact": "It has two whole independent countries inside its borders: Vatican City and San Marino."
-}
-},
-{
-"k": "oktoberfest",
-"reg": "Europe",
-"f": "Oktoberfest",
-"aka": "'die Wiesn', in Munich",
-"co": "Germany",
-"flag": "🇩🇪",
-"when": "Mid-September to early October",
-"c": [
-"Despite its name, most of it takes place in September.",
-"It started in 1810 with a horse race to celebrate a royal wedding.",
-"Only the city's six historic breweries may serve. It opens when the mayor taps the first keg and shouts a two-word cry meaning 'It's tapped!'"
-],
-"h": {
-"food": "Pretzels, bratwurst and Black Forest cake",
-"place": "Neuschwanstein, the fairy-tale castle that inspired Disney",
-"person": "Angela Merkel, chancellor for 16 years"
-},
-"e": "Crown Prince Ludwig of Bavaria married Princess Therese in October 1810, and Munich celebrated with a horse race on a meadow named after her, the Theresienwiese. The party kept coming back. Today about 6 million visitors fill giant beer tents in lederhosen and dirndls, and drink millions of litres from one-litre steins.",
-"ci": {
-"capital": "Berlin",
-"lang": "German",
-"pop": "About 84 million",
-"cur": "Euro (€)",
-"fact": "Parts of its Autobahn motorway network have no general speed limit."
 }
 },
 {
@@ -785,33 +641,6 @@ const GAME = [
 }
 },
 {
-"k": "norway",
-"reg": "Europe",
-"f": "Constitution Day (Syttende mai)",
-"aka": "17 May",
-"co": "Norway",
-"flag": "🇳🇴",
-"when": "17 May",
-"c": [
-"There are no tanks or soldiers. Instead, schoolchildren march with flags past the royal family waving from the palace balcony.",
-"Many people wear an embroidered regional folk costume that can cost as much as a used car.",
-"It celebrates a constitution signed in 1814, one of the oldest written constitutions still in use anywhere."
-],
-"h": {
-"food": "Brown cheese (brunost), salmon and heart-shaped waffles",
-"place": "Preikestolen, a flat-topped cliff 604 m above a fjord",
-"person": "Roald Amundsen, the first person to reach the South Pole (1911)"
-},
-"e": "The constitution was signed at Eidsvoll on 17 May 1814. The day became a children's festival in the 1870s, and the poet Henrik Wergeland is credited with the idea. In Oslo, more than 100 school bands and classes parade up Karl Johans gate. It's a day of ice cream, hot dogs and 'Hurra!' in every town.",
-"ci": {
-"capital": "Oslo",
-"lang": "Norwegian (Bokmål and Nynorsk) and Sámi",
-"pop": "About 5.6 million",
-"cur": "Norwegian krone (kr)",
-"fact": "Every year since 1947 it has sent London the Christmas tree for Trafalgar Square, as thanks for help in World War II."
-}
-},
-{
 "k": "iceland",
 "reg": "Europe",
 "f": "Þorrablót",
@@ -863,60 +692,6 @@ const GAME = [
 "pop": "About 56 million",
 "cur": "Kenyan shilling (KSh)",
 "fact": "The equator runs right across it, and its runners have won more Olympic and world marathon medals than almost anyone."
-}
-},
-{
-"k": "muertos",
-"reg": "Americas",
-"f": "Día de Muertos",
-"aka": "the Day of the Dead",
-"co": "Mexico",
-"flag": "🇲🇽",
-"when": "1–2 November",
-"c": [
-"Families build home altars with photos, candles and bright orange marigolds. The scent is said to guide spirits home.",
-"Sugar skulls and a sweet bread decorated with dough 'bones' are everywhere.",
-"An elegant skeleton lady in a big feathered hat was first drawn by a printmaker. A blockbuster spy film inspired the capital to start a giant parade in 2016."
-],
-"h": {
-"food": "Tacos al pastor, mole and guacamole",
-"place": "Chichén Itzá, a Maya step pyramid",
-"person": "Frida Kahlo"
-},
-"e": "This isn't a sad holiday. Families believe the souls of loved ones come back for one night, so they welcome them with their favourite food and drink, music and stories. Cemeteries such as those around Lake Pátzcuaro glow with thousands of candles all night. UNESCO listed the tradition in 2008.",
-"ci": {
-"capital": "Mexico City",
-"lang": "Spanish (plus 68 recognised indigenous languages)",
-"pop": "About 130 million",
-"cur": "Mexican peso ($)",
-"fact": "It has more Spanish speakers than any other country, and it gave the world chocolate, chillies and corn."
-}
-},
-{
-"k": "rio",
-"reg": "Americas",
-"f": "Rio Carnival",
-"aka": "Carnaval do Rio de Janeiro",
-"co": "Brazil",
-"flag": "🇧🇷",
-"when": "February / March (before Lent)",
-"c": [
-"Rival neighbourhood dance clubs spend a whole year building floats and costumes for about an hour on parade.",
-"They compete in a purpose-built 700-metre parade stadium designed by a famous modernist architect.",
-"Judges score everything from the drum section to the flag-bearer couple."
-],
-"h": {
-"food": "Feijoada (black-bean stew), pão de queijo and caipirinhas",
-"place": "A 30 m statue of Christ with open arms, on top of a granite peak",
-"person": "Pelé, three-time World Cup winner"
-},
-"e": "About 2 million people a day party on the streets during Carnival. The main event is the Sambadrome contest, where the top samba schools, each with thousands of dancers and huge floats, compete for the title. The schools began in the city's working-class neighbourhoods, and samba itself grew from Afro-Brazilian rhythms.",
-"ci": {
-"capital": "Brasília",
-"lang": "Portuguese",
-"pop": "About 212 million",
-"cur": "Brazilian real (R$)",
-"fact": "About 60% of the Amazon rainforest is inside its borders."
 }
 },
 {
@@ -1315,28 +1090,194 @@ const GAME = [
 "person": "Hannibal, the general who crossed the Alps with elephants"
 },
 "e": "The festival celebrates the nomadic culture of the Mrazig tribes at the edge of the Grand Erg Oriental. It grew from a 1910 camel fair into a four-day event with camel races, horse displays, music and poetry. Tents fill the desert, and visitors come from across the world."
+},
+{
+"k": "hornbill",
+"reg": "Asia",
+"f": "Hornbill Festival",
+"aka": "the Festival of Festivals",
+"co": "India",
+"flag": "🇮🇳",
+"when": "1–10 December",
+"c": [
+"Every December, 17 hill tribes gather in a heritage village where each tribe has built its own traditional thatched meeting house.",
+"Warriors wear headdresses made with the feathers of a big bird with a huge, horn-topped beak, plus necklaces of boar tusks, and leap into war dances with spears and giant log drums.",
+"One famous event is a chilli-eating contest using a local pepper that was once rated the hottest in the world."
+],
+"h": {
+"food": "Masala dosa, butter chicken and a cup of spiced chai",
+"place": "A white marble mausoleum in Agra, built by an emperor for his wife",
+"person": "Mahatma Gandhi, who led a 1930 march to the sea to make salt"
+},
+"e": "The Hornbill Festival was launched in 2000 by the state of Nagaland, in India's far north-east, to bring its many Naga tribes together in one place and show off their culture. It's named after the great hornbill, a bird that appears in almost every tribe's songs, stories and headgear. For ten days the Kisama Heritage Village near Kohima fills with war dances, wrestling, archery, crafts, food stalls and a rock-music contest, and the ghost-pepper (Raja Mircha) eating challenge is not for the faint-hearted.",
+"ci": {
+"capital": "New Delhi",
+"lang": "Hindi and English (22 languages are officially recognised)",
+"pop": "About 1.45 billion, the most of any country",
+"cur": "Indian rupee (₹)",
+"fact": "India makes more films each year than any other country: Bollywood plus big Tamil, Telugu and other film industries."
+}
+},
+{
+"k": "sbts",
+"reg": "Oceania",
+"f": "Sculpture by the Sea",
+"aka": "the world's largest free outdoor sculpture show",
+"co": "Australia",
+"flag": "🇦🇺",
+"when": "Late October – early November",
+"c": [
+"For about three weeks each spring, a 2 km clifftop walk between two beaches becomes a free open-air art gallery.",
+"More than 100 sculptures stand on sandstone rocks, grass and sand, with surf crashing behind them. Hundreds of thousands of people walk the trail.",
+"It began in 1997 as a one-day show, dreamed up by a man inspired by a sculpture park he'd seen in Europe. The walk ends at one of the world's most famous surf beaches."
+],
+"h": {
+"food": "Lamingtons, Tim Tams and a flat white coffee",
+"place": "A harbourside opera house with roofs shaped like white sails",
+"person": "Cathy Freeman, who won 400 m gold at her home Olympics in 2000"
+},
+"e": "Sculpture by the Sea was started by David Handley, who'd seen an outdoor sculpture park in Prague and imagined art set against the ocean. The first show, in 1997, lasted a single day. Now artists from around the world compete for a place on the Bondi to Tamarama coastal walk in Sydney, and a second exhibition is held each autumn at Cottesloe Beach in Perth. It's free, and it's one of the biggest public art events on the planet.",
+"ci": {
+"capital": "Canberra",
+"lang": "English",
+"pop": "About 27 million",
+"cur": "Australian dollar (A$)",
+"fact": "It has more than 10,000 beaches. You could visit a new one every day for over 27 years."
+}
+},
+{
+"k": "pingxi",
+"reg": "Asia",
+"f": "Pingxi Sky Lantern Festival",
+"aka": "the Sky Lantern Festival",
+"co": "Taiwan",
+"flag": "🇹🇼",
+"when": "February / March (15th day of the first lunar month)",
+"c": [
+"In an old coal-mining district in the mountains, people paint their wishes on big paper lanterns and set them free into the night sky.",
+"Legend says it started when villagers who had fled to the hills from bandits used lanterns as a signal that it was safe to come home.",
+"On the 15th night of the lunar new year, thousands rise together in glowing waves. Visitors also launch them all year round from the tracks of a tiny branch railway."
+],
+"h": {
+"food": "Bubble tea, beef noodle soup and pineapple cake",
+"place": "A 508 m skyscraper shaped like a stalk of bamboo, once the world's tallest building",
+"person": "Ang Lee, Oscar-winning director of Life of Pi"
+},
+"e": "The Pingxi Sky Lantern Festival is held in the hills outside Taipei at the Lantern Festival, which closes the lunar new year. Each lantern's colour is said to carry a different wish: red for health, yellow for money, pink for love. Mass launches send hundreds up at once, and the Pingxi railway line through Shifen is famous for visitors releasing lanterns right off the tracks between trains. Today the lanterns are made with biodegradable paper and recycling bounties help clean the hills.",
+"ci": {
+"capital": "Taipei",
+"lang": "Mandarin Chinese (plus Taiwanese Hokkien, Hakka and Indigenous languages)",
+"pop": "About 23 million",
+"cur": "New Taiwan dollar (NT$)",
+"fact": "It makes most of the world's most advanced computer chips."
+}
+},
+{
+"k": "theyyam",
+"reg": "Asia",
+"f": "Theyyam",
+"aka": "the dance of the gods",
+"co": "India",
+"flag": "🇮🇳",
+"when": "December – April (temple festival season)",
+"c": [
+"During the dry season, ordinary men, many of them labourers by day, are believed to become living gods for a single night.",
+"Their faces are painted red, orange and black with rice paste and natural colours, and their headdresses can be taller than a house.",
+"Performers dance through the night to pounding drums. Some wear skirts of coconut fronds and flaming torches, and one fire god leaps into burning embers again and again."
+],
+"h": {
+"food": "Biryani, samosas and mango lassi",
+"place": "A 'Palace of the Winds' in the Pink City, with 953 little windows",
+"person": "Sachin Tendulkar, cricket's 'Little Master'"
+},
+"e": "Theyyam is a ritual dance-theatre from the north of Kerala, in south-west India, with more than 400 forms. In village shrines and sacred groves, a performer spends hours being painted and dressed, then looks into a mirror and 'becomes' the deity. For that night, people of every caste come to the god for blessings and advice, even though the performers often come from communities that were once treated as low caste. The fiery Theechamundi theyyam is famous for throwing itself onto a mound of glowing embers.",
+"ci": {
+"capital": "New Delhi",
+"lang": "Hindi and English (22 languages are officially recognised)",
+"pop": "About 1.45 billion, the most of any country",
+"cur": "Indian rupee (₹)",
+"fact": "Chess was invented here about 1,500 years ago, as a game called chaturanga."
+},
+"film": {
+"src": "media/theyyam-film.mp4",
+"poster": "media/theyyam-film.jpg",
+"fx": "embers",
+"credits": [
+{
+"title": "Angakkulangara Bhagavathi Theyyam from Vishnumoorthy temple, Orie, Cheruvathur 05.webm",
+"artist": "Athulvis",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Angakkulangara_Bhagavathi_Theyyam_from_Vishnumoorthy_temple,_Orie,_Cheruvathur_05.webm"
+},
+{
+"title": "Angakkulangara Bhagavathi Theyyam from Vishnumoorthy temple, Orie, Cheruvathur 06.webm",
+"artist": "Athulvis",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Angakkulangara_Bhagavathi_Theyyam_from_Vishnumoorthy_temple,_Orie,_Cheruvathur_06.webm"
+}
+]
+}
+},
+{
+"k": "darkmofo",
+"reg": "Oceania",
+"f": "Dark Mofo",
+"aka": "the midwinter festival of the dark",
+"co": "Australia",
+"flag": "🇦🇺",
+"when": "June (around the winter solstice)",
+"c": [
+"Around the longest night of the year, a small harbour city is bathed in red light, and red crosses glow over feasts, bonfires and art shows.",
+"At sunrise on the shortest day, more than 2,000 people run into icy water wearing nothing but red swimming caps, as lifeguards wave red flares.",
+"It was started in 2013 by an underground museum owned by a professional gambler, famous for shocking art. It ends with burning a giant effigy filled with people's written fears."
+],
+"h": {
+"food": "Barramundi, Anzac biscuits and a sausage sizzle",
+"place": "The world's largest coral reef system, visible from space",
+"person": "Steve Irwin, 'The Crocodile Hunter'"
+},
+"e": "Dark Mofo is the winter sister of MONA FOMA, the festival run by MONA, the Museum of Old and New Art in Hobart, Tasmania, built by professional gambler and collector David Walsh. It turns the darkest weeks of the year into a celebration: the Winter Feast with fire pits and red-lit trees, light installations across the city, and the Nude Solstice Swim in the River Derwent. The closing ritual burns an 'Ogoh-ogoh', a giant figure borrowed from Bali's tradition, filled with the fears visitors write down.",
+"ci": {
+"capital": "Canberra",
+"lang": "English",
+"pop": "About 27 million",
+"cur": "Australian dollar (A$)",
+"fact": "Tasmania's air is some of the cleanest ever measured: a station at Cape Grim is used as a world baseline."
+}
 }
 ];
-const CREDITS = {"holi-1": {"title": "HOLI FESTIVAL IN INDIA 11.jpg", "artist": "DEBA PRASAD ROY", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:HOLI_FESTIVAL_IN_INDIA_11.jpg"}, "holi-2": {"title": "HOLI FESTIVAL IN INDIA 09.jpg", "artist": "DEBA PRASAD ROY", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:HOLI_FESTIVAL_IN_INDIA_09.jpg"}, "holi-3": {"title": "HOLI Celebration in Assam, Goalpara.jpg", "artist": "Vishma thapa", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:HOLI_Celebration_in_Assam,_Goalpara.jpg"}, "nebuta-1": {"title": "Aomori, Nebuta-matsuri 34.jpg", "artist": "Marie-Sophie Mejan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aomori,_Nebuta-matsuri_34.jpg"}, "nebuta-2": {"title": "Aomori, Nebuta-matsuri 37.jpg", "artist": "Marie-Sophie Mejan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aomori,_Nebuta-matsuri_37.jpg"}, "nebuta-3": {"title": "Aomori, Nebuta-matsuri 40.jpg", "artist": "Marie-Sophie Mejan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aomori,_Nebuta-matsuri_40.jpg"}, "harbin-1": {"title": "Snow and Ice World festival in Harbin, China (3238519038).jpg", "artist": "Rincewind42 from China", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238519038).jpg"}, "harbin-2": {"title": "Harbin Ice Festival.jpg", "artist": "Original uploader was LiYan at zh.wikipedia", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Harbin_Ice_Festival.jpg"}, "harbin-3": {"title": "Snow and Ice World festival in Harbin, China (3238524586).jpg", "artist": "Rincewind42 from China", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238524586).jpg"}, "boryeong-1": {"title": "Boryeong Mud Festival 2008.jpg", "artist": "Stinkie Pinkie", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Boryeong_Mud_Festival_2008.jpg"}, "boryeong-2": {"title": "Korea-Boryeong Mud Festival-15.jpg", "artist": "Stinkie Pinkie", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Korea-Boryeong_Mud_Festival-15.jpg"}, "boryeong-3": {"title": "Korea-Boryeong Mud Festival-29.jpg", "artist": "Stinkie Pinkie", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Korea-Boryeong_Mud_Festival-29.jpg"}, "songkran-1": {"title": "Chiang-Mai Thailand Songkran-Festival-2017-03.jpg", "artist": "CEphoto, Uwe Aranas", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Chiang-Mai_Thailand_Songkran-Festival-2017-03.jpg"}, "songkran-2": {"title": "Chiang-Mai Thailand Songkran-Festival-2017-02.jpg", "artist": "CEphoto, Uwe Aranas", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Chiang-Mai_Thailand_Songkran-Festival-2017-02.jpg"}, "songkran-3": {"title": "Songkran 012.jpg", "artist": "Takeaway", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Songkran_012.jpg"}, "perahera-1": {"title": "Elephants of Kandy Esala Perahera (2).jpg", "artist": "Daniel Liabeuf", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Elephants_of_Kandy_Esala_Perahera_(2).jpg"}, "perahera-2": {"title": "Perahera1.jpg", "artist": "Ashan96", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Perahera1.jpg"}, "perahera-3": {"title": "Fire spirals was captured at Kandy Esala Perahera in Sri Lanka.jpg", "artist": "Sachin Kaveesha Fernando", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Fire_spirals_was_captured_at_Kandy_Esala_Perahera_in_Sri_Lanka.jpg"}, "ogoh-1": {"title": "Ogoh-ogoh carried during the Ngrupuk parade in Ubud 10.jpg", "artist": "MagdaLena7", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ogoh-ogoh_carried_during_the_Ngrupuk_parade_in_Ubud_10.jpg"}, "ogoh-2": {"title": "Close up of a three faced ogoh-ogoh in Ubud, 2018.jpg", "artist": "MagdaLena7", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Close_up_of_a_three_faced_ogoh-ogoh_in_Ubud,_2018.jpg"}, "ogoh-3": {"title": "Tarian ogoh-ogoh or Ogoh - ogoh dance.jpg", "artist": "FaizAttariqi", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tarian_ogoh-ogoh_or_Ogoh_-_ogoh_dance.jpg"}, "fallas-1": {"title": "Falles 16-03-2023 Valencia 01.jpg", "artist": "Ausias8000", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Falles_16-03-2023_Valencia_01.jpg"}, "fallas-2": {"title": "Falla valencia 2006-03-19.jpg", "artist": "Rafa Castillo (rafolas).", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Falla_valencia_2006-03-19.jpg"}, "fallas-3": {"title": "Spanish girl at Las Fallas (Valencia Spain Spring Festival) 2013.jpg", "artist": "keith ellwood from Valencia    Spain, Spain", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Spanish_girl_at_Las_Fallas_(Valencia_Spain_Spring_Festival)_2013.jpg"}, "venice-1": {"title": "Carnevale di Venezia Masks 2010.jpg", "artist": "Unofeld781", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Carnevale_di_Venezia_Masks_2010.jpg"}, "venice-2": {"title": "Venice Carnival - Masked Lovers (2010).jpg", "artist": "Frank Kovalchek from Anchorage, Alaska, USA", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Venice_Carnival_-_Masked_Lovers_(2010).jpg"}, "venice-3": {"title": "Carnival of venice 2020 onderkokturk 10.jpg", "artist": "Onderkokturk", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Carnival_of_venice_2020_onderkokturk_10.jpg"}, "oktoberfest-1": {"title": "München, Schützen-Festzelt, Oktoberfest 2012 (01).jpg", "artist": "Bayreuth2009", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnchen,_Sch%C3%BCtzen-Festzelt,_Oktoberfest_2012_(01).jpg"}, "oktoberfest-2": {"title": "Die Kirchdorfer im Hacker-Festzelt auf dem Oktoberfest in München (2015).jpg", "artist": "Martin Rumberger", "lic": "CC BY-SA 3.0 de", "page": "https://commons.wikimedia.org/wiki/File:Die_Kirchdorfer_im_Hacker-Festzelt_auf_dem_Oktoberfest_in_M%C3%BCnchen_(2015).jpg"}, "oktoberfest-3": {"title": "München, Oktoberfest, Hippodrom-Festzelt (01).JPG", "artist": "Bayreuth2009", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnchen,_Oktoberfest,_Hippodrom-Festzelt_(01).JPG"}, "uphellyaa-1": {"title": "Lerwick Up Helly Aa Guizers in Procession.jpg", "artist": "Griceylipper", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lerwick_Up_Helly_Aa_Guizers_in_Procession.jpg"}, "uphellyaa-2": {"title": "Lerwick Up Helly Aa 2019 Galley Burning.jpg", "artist": "Roy Mullay", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lerwick_Up_Helly_Aa_2019_Galley_Burning.jpg"}, "uphellyaa-3": {"title": "The galley - Up Helly Aa - geograph.org.uk - 5274640.jpg", "artist": "Stephen McKay", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:The_galley_-_Up_Helly_Aa_-_geograph.org.uk_-_5274640.jpg"}, "busojaras-1": {"title": "Busó-walking - Busójárás.jpg", "artist": "Arkinessa", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bus%C3%B3-walking_-_Bus%C3%B3j%C3%A1r%C3%A1s.jpg"}, "busojaras-2": {"title": "Busojaras 2024, Mohacs, Hungary.jpg", "artist": "Busojaras2024", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Busojaras_2024,_Mohacs,_Hungary.jpg"}, "busojaras-3": {"title": "Mohács kompjárat a Dunán a Busójárás résztvevőivel, 1973. - Fortepan 88332.jpg", "artist": "FOTO:Fortepan — ID 88332: Adományozó/Donor: Urbán Tamás.", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Moh%C3%A1cs_kompj%C3%A1rat_a_Dun%C3%A1n_a_Bus%C3%B3j%C3%A1r%C3%A1s_r%C3%A9sztvev%C5%91ivel,_1973._-_Fortepan_88332.jpg"}, "menton-1": {"title": "Fête du Citron à Menton 2017.jpg", "artist": "PROUTEAU JEAN-PIERRE", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_du_Citron_%C3%A0_Menton_2017.jpg"}, "menton-2": {"title": "Fête du citron de Menton 2023 06.jpg", "artist": "Rémih", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_du_citron_de_Menton_2023_06.jpg"}, "menton-3": {"title": "Menton Lemon Festival.jpg", "artist": "Bohyunlee", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Menton_Lemon_Festival.jpg"}, "muertos-1": {"title": "Gran Desfile del Día de Muertos 2033.jpg", "artist": "Secretaría de Cultura  de la Ciudad de México", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Gran_Desfile_del_D%C3%ADa_de_Muertos_2033.jpg"}, "muertos-2": {"title": "Noche de Muertos en Janitzio.jpg", "artist": "Miguel Angel Mandujano Contreras", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Noche_de_Muertos_en_Janitzio.jpg"}, "muertos-3": {"title": "Catrinas and Catrines.jpg", "artist": "Tomascastelazo", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Catrinas_and_Catrines.jpg"}, "rio-1": {"title": "Desfile, Carnaval, Rio de Janeiro, Sapucaí, 2018 (54730514104).jpg", "artist": "Fabrício Azevedo from Rio, Brasil", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Desfile,_Carnaval,_Rio_de_Janeiro,_Sapuca%C3%AD,_2018_(54730514104).jpg"}, "rio-2": {"title": "Carnival in Sambadrome Rio 09s 35.jpg", "artist": "Tim Fearn", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Carnival_in_Sambadrome_Rio_09s_35.jpg"}, "rio-3": {"title": "Desfile, Carnaval, Rio de Janeiro, Sapucaí, 2018 (54730642625).jpg", "artist": "Fabrício Azevedo from Rio, Brasil", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Desfile,_Carnaval,_Rio_de_Janeiro,_Sapuca%C3%AD,_2018_(54730642625).jpg"}, "intiraymi-1": {"title": "Inti Raymi.jpg", "artist": "Cyntia Motta", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Inti_Raymi.jpg"}, "intiraymi-2": {"title": "Peru - Cusco 122 - Inti Raymi solstice festival (7625304144).jpg", "artist": "McKay Savage from London, UK", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Peru_-_Cusco_122_-_Inti_Raymi_solstice_festival_(7625304144).jpg"}, "intiraymi-3": {"title": "Inca carried on his throne during the Inti Raymi 2011.jpg", "artist": "jack_g", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Inca_carried_on_his_throne_during_the_Inti_Raymi_2011.jpg"}, "oruro-1": {"title": "El carnaval de Oruro 2.jpg", "artist": "Parallelepiped09", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:El_carnaval_de_Oruro_2.jpg"}, "oruro-2": {"title": "DiabladaFerroviariadeOruroBolivia.jpg", "artist": "Pame82s", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:DiabladaFerroviariadeOruroBolivia.jpg"}, "oruro-3": {"title": "Diablada Carnaval de Oruro.jpg", "artist": "Edward wong IV", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Diablada_Carnaval_de_Oruro.jpg"}, "quebec-1": {"title": "Carnaval Québec 2011.jpg", "artist": "Laserpdb", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Carnaval_Qu%C3%A9bec_2011.jpg"}, "quebec-2": {"title": "Carnaval de Québec - bain de neige avec le mascotte Bonhomme Carnaval (13-02-2010).jpg", "artist": "Marc-Lautenbacher", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Qu%C3%A9bec_-_bain_de_neige_avec_le_mascotte_Bonhomme_Carnaval_(13-02-2010).jpg"}, "quebec-3": {"title": "Close-up of a Bonhomme Carnaval decoration.jpg", "artist": "Wilfredor", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_Bonhomme_Carnaval_decoration.jpg"}, "balloon-1": {"title": "Mass Ascension.jpg", "artist": "a4gpa auf flickr.com", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Mass_Ascension.jpg"}, "balloon-2": {"title": "Albuquerque International Balloon Fiesta D2013.jpg", "artist": "Greg Goebel from Loveland CO, USA", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Albuquerque_International_Balloon_Fiesta_D2013.jpg"}, "balloon-3": {"title": "Hot Air Balloons , Albuquerque , Ektachrome by Scott Williams.jpg", "artist": "Sba2 at English Wikipedia", "lic": "CC BY 2.5", "page": "https://commons.wikimedia.org/wiki/File:Hot_Air_Balloons_,_Albuquerque_,_Ektachrome_by_Scott_Williams.jpg"}, "timkat-1": {"title": "Celebrating Timkat in Ethiopia.jpg", "artist": "Jean Rebiffé", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Celebrating_Timkat_in_Ethiopia.jpg"}, "timkat-2": {"title": "Priests carring Tabots for Timkat (25549852544).jpg", "artist": "Jean Rebiffé from Addis Ababa, Ethiopia", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Priests_carring_Tabots_for_Timkat_(25549852544).jpg"}, "timkat-3": {"title": "Fasilides Bath Timkat.JPG", "artist": "Brian Dell Bdell555", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Fasilides_Bath_Timkat.JPG"}, "durbar-1": {"title": "Durbar Festival 01.jpg", "artist": "Adamu galadima lifestyle", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Durbar_Festival_01.jpg"}, "durbar-2": {"title": "Horsemen during the September 2016 Durbar in Kano - 4.jpg", "artist": "DonCamillo", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Horsemen_during_the_September_2016_Durbar_in_Kano_-_4.jpg"}, "durbar-3": {"title": "Horsemen during the September 2016 Durbar in Kano - 1.jpg", "artist": "DonCamillo", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Horsemen_during_the_September_2016_Durbar_in_Kano_-_1.jpg"}, "tbourida-1": {"title": "Tbourida 1.jpg", "artist": "Mohamed EL IDRISSI", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tbourida_1.jpg"}, "tbourida-2": {"title": "Tbourida Moroccan folklore fantasy.jpg", "artist": "Houssain tork", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tbourida_Moroccan_folklore_fantasy.jpg"}, "tbourida-3": {"title": "Horsemen, Morocco.jpg", "artist": "flowcomm", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Horsemen,_Morocco.jpg"}, "klopse-1": {"title": "Kaapse Klopse in Cape Town (2017).jpg", "artist": "Olga Ernst", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kaapse_Klopse_in_Cape_Town_(2017).jpg"}, "klopse-2": {"title": "Kaapse Klopse marching through Cape Town (2017).jpg", "artist": "Olga Ernst", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kaapse_Klopse_marching_through_Cape_Town_(2017).jpg"}, "klopse-3": {"title": "Minstrels - Cape Town, South Africa (4028590551).jpg", "artist": "South African Tourism from South Africa", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Minstrels_-_Cape_Town,_South_Africa_(4028590551).jpg"}, "goroka2-1": {"title": "Mt Hagen Cultural Show PNG 2008.jpg", "artist": "Jialiang Gao (peace-on-earth.org)", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mt_Hagen_Cultural_Show_PNG_2008.jpg"}, "goroka2-2": {"title": "Mount Hagen Cultural Show, Papua New Guinea, 2009.jpg", "artist": "Yves Picq", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mount_Hagen_Cultural_Show,_Papua_New_Guinea,_2009.jpg"}, "goroka2-3": {"title": "(Mount Hagen cultural show in Papua New Guinea) - DPLA - 4d5984e556a57ca49a252e03ef49c319.jpg", "artist": "Carlquist, Sherwin John, 1930-2021", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:(Mount_Hagen_cultural_show_in_Papua_New_Guinea)_-_DPLA_-_4d5984e556a57ca49a252e03ef49c319.jpg"}, "cheungchau-1": {"title": "Bun festival Flying colors parade Cheung Chau.jpg", "artist": "Laszlo Ilyes from Cleveland, Ohio, USA", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bun_festival_Flying_colors_parade_Cheung_Chau.jpg"}, "cheungchau-2": {"title": "CheungChaubun mountain.jpg", "artist": "．怪貓．", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:CheungChaubun_mountain.jpg"}, "cheungchau-3": {"title": "Cheung Chau Ping-on Buns 20180515.jpg", "artist": "Will629", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ping-on_Buns_20180515.jpg"}, "philippines-1": {"title": "Kalibo Ati-Atihan Festival, Philippines.jpg", "artist": "Elisolidum", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kalibo_Ati-Atihan_Festival,_Philippines.jpg"}, "philippines-2": {"title": "A Parade-Goer At The Kalibo Ati-Atihan Festival in the Philippines.jpg", "artist": "Elisolidum", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:A_Parade-Goer_At_The_Kalibo_Ati-Atihan_Festival_in_the_Philippines.jpg"}, "philippines-3": {"title": "A Child In His Colorful Attire At Kalibo Ati-Atihan Festival, Philippines.jpg", "artist": "Elisolidum", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:A_Child_In_His_Colorful_Attire_At_Kalibo_Ati-Atihan_Festival,_Philippines.jpg"}, "maslenitsa-1": {"title": "Celebration of Spring Equinox and Maslenitsa.jpg", "artist": "Lia Jarysh", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Celebration_of_Spring_Equinox_and_Maslenitsa.jpg"}, "maslenitsa-2": {"title": "Чучело Масленицы в Прощеное воскресение. Киров.jpg", "artist": "Новинская Г.", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%83%D1%87%D0%B5%D0%BB%D0%BE_%D0%9C%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D1%8B_%D0%B2_%D0%9F%D1%80%D0%BE%D1%89%D0%B5%D0%BD%D0%BE%D0%B5_%D0%B2%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5._%D0%9A%D0%B8%D1%80%D0%BE%D0%B2.jpg"}, "maslenitsa-3": {"title": "Хрестианский праздник Масленица.jpg", "artist": "ХВикт", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA_%D0%9C%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B0.jpg"}, "akre-1": {"title": "Nawroz festival in Akre, Kurdistan Region of Iraq 27.jpg", "artist": "Levi Clancy", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Nawroz_festival_in_Akre,_Kurdistan_Region_of_Iraq_27.jpg"}, "akre-2": {"title": "Nawroz festival in Akre, Kurdistan Region of Iraq 05.jpg", "artist": "Levi Clancy", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Nawroz_festival_in_Akre,_Kurdistan_Region_of_Iraq_05.jpg"}, "akre-3": {"title": "Nawroz festival in Akre, Kurdistan Region of Iraq 23.jpg", "artist": "Levi Clancy", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Nawroz_festival_in_Akre,_Kurdistan_Region_of_Iraq_23.jpg"}, "chingay-1": {"title": "Chingay Performers at Parade.jpg", "artist": "Fortresseconomist", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Chingay_Performers_at_Parade.jpg"}, "chingay-2": {"title": "Chingay Performers pose for a photo.jpg", "artist": "Fortresseconomist", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Chingay_Performers_pose_for_a_photo.jpg"}, "chingay-3": {"title": "Chingay Parade.jpg", "artist": "Fortresseconomist", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Chingay_Parade.jpg"}, "golab-1": {"title": "مراسم گلابگیری در قمصر کاشان Golabgiri (\"making Rosewater\") - Ghamsar- Kashan- Iran 09.jpg", "artist": "Mostafameraji", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_(%22making_Rosewater%22)_-_Ghamsar-_Kashan-_Iran_09.jpg"}, "golab-2": {"title": "مراسم گلابگیری در قمصر کاشان Golabgiri (\"making Rosewater\") - Ghamsar- Kashan- Iran 08.jpg", "artist": "Mostafameraji", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_(%22making_Rosewater%22)_-_Ghamsar-_Kashan-_Iran_08.jpg"}, "golab-3": {"title": "مراسم گلابگیری در قمصر کاشان Golabgiri (\"making Rosewater\") - Ghamsar- Kashan- Iran 07.jpg", "artist": "Mostafameraji", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_(%22making_Rosewater%22)_-_Ghamsar-_Kashan-_Iran_07.jpg"}, "iceland-1": {"title": "Thorramatur.jpg", "artist": "The blanz", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Thorramatur.jpg"}, "iceland-2": {"title": "Kopavogsblotid.jpg", "artist": "Fannar182", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kopavogsblotid.jpg"}, "iceland-3": {"title": "Rúgbrauð and Flatbrauð.jpg", "artist": "The blanz", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:R%C3%BAgbrau%C3%B0_and_Flatbrau%C3%B0.jpg"}, "norway-1": {"title": "Constitution Day parade passing by the Domus Bibliotheca and Domus Academica, University of Oslo - 20100517-02.jpg", "artist": "Bjoertvedt.", "lic": "CC BY-SA 3.0 no", "page": "https://commons.wikimedia.org/wiki/File:Constitution_Day_parade_passing_by_the_Domus_Bibliotheca_and_Domus_Academica,_University_of_Oslo_-_20100517-02.jpg"}, "norway-2": {"title": "Folketog-venting.jpg", "artist": "Ingvar Kjøllesdal", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Folketog-venting.jpg"}, "norway-3": {"title": "Slottet IMG 6069 rk 85500.JPG", "artist": "Bjoertvedt", "lic": "CC BY-SA 3.0 no", "page": "https://commons.wikimedia.org/wiki/File:Slottet_IMG_6069_rk_85500.JPG"}, "kenya-1": {"title": "Donkey Race (110).jpg", "artist": "Antony Trivet", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Donkey_Race_(110).jpg"}, "kenya-2": {"title": "Boutres de Lamu.JPG", "artist": "FredD", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Boutres_de_Lamu.JPG"}, "kenya-3": {"title": "Donkey Race (58).jpg", "artist": "Antony Trivet", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Donkey_Race_(58).jpg"}, "midsummer-1": {"title": "Midsommar Pole - Maypole in Sweden.jpg", "artist": "01tonythomas", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Midsommar_Pole_-_Maypole_in_Sweden.jpg"}, "midsummer-2": {"title": "Midsommar Edsbro.JPG", "artist": "Pieter Kuiper", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Midsommar_Edsbro.JPG"}, "midsummer-3": {"title": "Majstångsresning, Sätra by, 2016.jpg", "artist": "Axel Pettersson", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Majst%C3%A5ngsresning,_S%C3%A4tra_by,_2016.jpg"}, "henley-1": {"title": "Henley on todd bathtub.jpg", "artist": "Mark Marathon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_bathtub.jpg"}, "henley-2": {"title": "Henley on todd surf ski.jpg", "artist": "Mark Marathon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_surf_ski.jpg"}, "henley-3": {"title": "Henley on todd rail.jpg", "artist": "Mark Marathon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_rail.jpg"}, "naadam-1": {"title": "Young Naadam Horse Racers in Mongolia - 2010.jpg", "artist": "FischerFotos", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Young_Naadam_Horse_Racers_in_Mongolia_-_2010.jpg"}, "naadam-2": {"title": "Multionational servicemembers participate in a Naadam Festival during Khaan Quest 2016. (Image 1 of 6) 160603-N-WI365-009.jpg", "artist": "Petty Officer 3rd Class Marc Castaneda", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Multionational_servicemembers_participate_in_a_Naadam_Festival_during_Khaan_Quest_2016._(Image_1_of_6)_160603-N-WI365-009.jpg"}, "naadam-3": {"title": "Mongolian Armed Forces share culture during KQ14 140627-M-UY849-097.jpg", "artist": "Cpl. Alyssa N. Gunton", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mongolian_Armed_Forces_share_culture_during_KQ14_140627-M-UY849-097.jpg"}, "kukeri-1": {"title": "Surva Festival - Bulgarian Kukeri (Pernik, Bulgaria).jpg", "artist": "Dachegraphy", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surva_Festival_-_Bulgarian_Kukeri_(Pernik,_Bulgaria).jpg"}, "kukeri-2": {"title": "Surva festival Bulgaria 2023 07.jpg", "artist": "Sjordanov", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surva_festival_Bulgaria_2023_07.jpg"}, "kukeri-3": {"title": "Surva festival Bulgaria 2023 02.jpg", "artist": "Sjordanov", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surva_festival_Bulgaria_2023_02.jpg"}, "binche-1": {"title": "Gilles lors du Carnaval de Binche.jpg", "artist": "Cyfray", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Gilles_lors_du_Carnaval_de_Binche.jpg"}, "binche-2": {"title": "0 Binche - Les Gilles le jour du mardi gras (1).JPG", "artist": "Jean-Pol GRANDMONT", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:0_Binche_-_Les_Gilles_le_jour_du_mardi_gras_(1).JPG"}, "binche-3": {"title": "Gille de Binche masqué, portrait.jpg", "artist": "Henri Picot", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Gille_de_Binche_masqu%C3%A9,_portrait.jpg"}, "trinidad-1": {"title": "Trinidad Carnival-4867.jpg", "artist": "Idobi", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Trinidad_Carnival-4867.jpg"}, "trinidad-2": {"title": "MoKo Jumbie.jpg", "artist": "Abreauna", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:MoKo_Jumbie.jpg"}, "trinidad-3": {"title": "Trinidad Carnival-4859.jpg", "artist": "Idobi", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Trinidad_Carnival-4859.jpg"}, "douz-1": {"title": "Camels at Festival of the Sahara.jpg", "artist": "McKay Savage", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Camels_at_Festival_of_the_Sahara.jpg"}, "douz-2": {"title": "Festival douz bousaadiya cheima fezzani.jpg", "artist": "Cheima fezzani", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Festival_douz_bousaadiya_cheima_fezzani.jpg"}, "douz-3": {"title": "Festival Sahara Douz.JPG", "artist": "Yamen", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Festival_Sahara_Douz.JPG"}};
+const CREDITS = {"nebuta-1": {"title": "Aomori, Nebuta-matsuri 34.jpg", "artist": "Marie-Sophie Mejan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aomori,_Nebuta-matsuri_34.jpg"}, "nebuta-2": {"title": "Aomori, Nebuta-matsuri 37.jpg", "artist": "Marie-Sophie Mejan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aomori,_Nebuta-matsuri_37.jpg"}, "nebuta-3": {"title": "Aomori, Nebuta-matsuri 40.jpg", "artist": "Marie-Sophie Mejan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aomori,_Nebuta-matsuri_40.jpg"}, "harbin-1": {"title": "Snow and Ice World festival in Harbin, China (3238519038).jpg", "artist": "Rincewind42 from China", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238519038).jpg"}, "harbin-2": {"title": "Harbin Ice Festival.jpg", "artist": "Original uploader was LiYan at zh.wikipedia", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Harbin_Ice_Festival.jpg"}, "harbin-3": {"title": "Snow and Ice World festival in Harbin, China (3238524586).jpg", "artist": "Rincewind42 from China", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238524586).jpg"}, "boryeong-1": {"title": "Boryeong Mud Festival 2008.jpg", "artist": "Stinkie Pinkie", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Boryeong_Mud_Festival_2008.jpg"}, "boryeong-2": {"title": "Korea-Boryeong Mud Festival-15.jpg", "artist": "Stinkie Pinkie", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Korea-Boryeong_Mud_Festival-15.jpg"}, "boryeong-3": {"title": "Korea-Boryeong Mud Festival-29.jpg", "artist": "Stinkie Pinkie", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Korea-Boryeong_Mud_Festival-29.jpg"}, "perahera-1": {"title": "Elephants of Kandy Esala Perahera (2).jpg", "artist": "Daniel Liabeuf", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Elephants_of_Kandy_Esala_Perahera_(2).jpg"}, "perahera-2": {"title": "Perahera1.jpg", "artist": "Ashan96", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Perahera1.jpg"}, "perahera-3": {"title": "Fire spirals was captured at Kandy Esala Perahera in Sri Lanka.jpg", "artist": "Sachin Kaveesha Fernando", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Fire_spirals_was_captured_at_Kandy_Esala_Perahera_in_Sri_Lanka.jpg"}, "ogoh-1": {"title": "Ogoh-ogoh carried during the Ngrupuk parade in Ubud 10.jpg", "artist": "MagdaLena7", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ogoh-ogoh_carried_during_the_Ngrupuk_parade_in_Ubud_10.jpg"}, "ogoh-2": {"title": "Close up of a three faced ogoh-ogoh in Ubud, 2018.jpg", "artist": "MagdaLena7", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Close_up_of_a_three_faced_ogoh-ogoh_in_Ubud,_2018.jpg"}, "ogoh-3": {"title": "Tarian ogoh-ogoh or Ogoh - ogoh dance.jpg", "artist": "FaizAttariqi", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tarian_ogoh-ogoh_or_Ogoh_-_ogoh_dance.jpg"}, "fallas-1": {"title": "Falles 16-03-2023 Valencia 01.jpg", "artist": "Ausias8000", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Falles_16-03-2023_Valencia_01.jpg"}, "fallas-2": {"title": "Falla valencia 2006-03-19.jpg", "artist": "Rafa Castillo (rafolas).", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Falla_valencia_2006-03-19.jpg"}, "fallas-3": {"title": "Spanish girl at Las Fallas (Valencia Spain Spring Festival) 2013.jpg", "artist": "keith ellwood from Valencia    Spain, Spain", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Spanish_girl_at_Las_Fallas_(Valencia_Spain_Spring_Festival)_2013.jpg"}, "uphellyaa-1": {"title": "Lerwick Up Helly Aa Guizers in Procession.jpg", "artist": "Griceylipper", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lerwick_Up_Helly_Aa_Guizers_in_Procession.jpg"}, "uphellyaa-2": {"title": "Lerwick Up Helly Aa 2019 Galley Burning.jpg", "artist": "Roy Mullay", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lerwick_Up_Helly_Aa_2019_Galley_Burning.jpg"}, "uphellyaa-3": {"title": "The galley - Up Helly Aa - geograph.org.uk - 5274640.jpg", "artist": "Stephen McKay", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:The_galley_-_Up_Helly_Aa_-_geograph.org.uk_-_5274640.jpg"}, "busojaras-1": {"title": "Busó-walking - Busójárás.jpg", "artist": "Arkinessa", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bus%C3%B3-walking_-_Bus%C3%B3j%C3%A1r%C3%A1s.jpg"}, "busojaras-2": {"title": "Busojaras 2024, Mohacs, Hungary.jpg", "artist": "Busojaras2024", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Busojaras_2024,_Mohacs,_Hungary.jpg"}, "busojaras-3": {"title": "Mohács kompjárat a Dunán a Busójárás résztvevőivel, 1973. - Fortepan 88332.jpg", "artist": "FOTO:Fortepan — ID 88332: Adományozó/Donor: Urbán Tamás.", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Moh%C3%A1cs_kompj%C3%A1rat_a_Dun%C3%A1n_a_Bus%C3%B3j%C3%A1r%C3%A1s_r%C3%A9sztvev%C5%91ivel,_1973._-_Fortepan_88332.jpg"}, "menton-1": {"title": "Fête du Citron à Menton 2017.jpg", "artist": "PROUTEAU JEAN-PIERRE", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_du_Citron_%C3%A0_Menton_2017.jpg"}, "menton-2": {"title": "Fête du citron de Menton 2023 06.jpg", "artist": "Rémih", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_du_citron_de_Menton_2023_06.jpg"}, "menton-3": {"title": "Menton Lemon Festival.jpg", "artist": "Bohyunlee", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Menton_Lemon_Festival.jpg"}, "intiraymi-1": {"title": "Inti Raymi.jpg", "artist": "Cyntia Motta", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Inti_Raymi.jpg"}, "intiraymi-2": {"title": "Peru - Cusco 122 - Inti Raymi solstice festival (7625304144).jpg", "artist": "McKay Savage from London, UK", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Peru_-_Cusco_122_-_Inti_Raymi_solstice_festival_(7625304144).jpg"}, "intiraymi-3": {"title": "Inca carried on his throne during the Inti Raymi 2011.jpg", "artist": "jack_g", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Inca_carried_on_his_throne_during_the_Inti_Raymi_2011.jpg"}, "oruro-1": {"title": "El carnaval de Oruro 2.jpg", "artist": "Parallelepiped09", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:El_carnaval_de_Oruro_2.jpg"}, "oruro-2": {"title": "DiabladaFerroviariadeOruroBolivia.jpg", "artist": "Pame82s", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:DiabladaFerroviariadeOruroBolivia.jpg"}, "oruro-3": {"title": "Diablada Carnaval de Oruro.jpg", "artist": "Edward wong IV", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Diablada_Carnaval_de_Oruro.jpg"}, "quebec-1": {"title": "Carnaval Québec 2011.jpg", "artist": "Laserpdb", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Carnaval_Qu%C3%A9bec_2011.jpg"}, "quebec-2": {"title": "Carnaval de Québec - bain de neige avec le mascotte Bonhomme Carnaval (13-02-2010).jpg", "artist": "Marc-Lautenbacher", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Qu%C3%A9bec_-_bain_de_neige_avec_le_mascotte_Bonhomme_Carnaval_(13-02-2010).jpg"}, "quebec-3": {"title": "Close-up of a Bonhomme Carnaval decoration.jpg", "artist": "Wilfredor", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_Bonhomme_Carnaval_decoration.jpg"}, "balloon-1": {"title": "Mass Ascension.jpg", "artist": "a4gpa auf flickr.com", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Mass_Ascension.jpg"}, "balloon-2": {"title": "Albuquerque International Balloon Fiesta D2013.jpg", "artist": "Greg Goebel from Loveland CO, USA", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Albuquerque_International_Balloon_Fiesta_D2013.jpg"}, "balloon-3": {"title": "Hot Air Balloons , Albuquerque , Ektachrome by Scott Williams.jpg", "artist": "Sba2 at English Wikipedia", "lic": "CC BY 2.5", "page": "https://commons.wikimedia.org/wiki/File:Hot_Air_Balloons_,_Albuquerque_,_Ektachrome_by_Scott_Williams.jpg"}, "timkat-1": {"title": "Celebrating Timkat in Ethiopia.jpg", "artist": "Jean Rebiffé", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Celebrating_Timkat_in_Ethiopia.jpg"}, "timkat-2": {"title": "Priests carring Tabots for Timkat (25549852544).jpg", "artist": "Jean Rebiffé from Addis Ababa, Ethiopia", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Priests_carring_Tabots_for_Timkat_(25549852544).jpg"}, "timkat-3": {"title": "Fasilides Bath Timkat.JPG", "artist": "Brian Dell Bdell555", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Fasilides_Bath_Timkat.JPG"}, "durbar-1": {"title": "Durbar Festival 01.jpg", "artist": "Adamu galadima lifestyle", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Durbar_Festival_01.jpg"}, "durbar-2": {"title": "Horsemen during the September 2016 Durbar in Kano - 4.jpg", "artist": "DonCamillo", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Horsemen_during_the_September_2016_Durbar_in_Kano_-_4.jpg"}, "durbar-3": {"title": "Horsemen during the September 2016 Durbar in Kano - 1.jpg", "artist": "DonCamillo", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Horsemen_during_the_September_2016_Durbar_in_Kano_-_1.jpg"}, "tbourida-1": {"title": "Tbourida 1.jpg", "artist": "Mohamed EL IDRISSI", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tbourida_1.jpg"}, "tbourida-2": {"title": "Tbourida Moroccan folklore fantasy.jpg", "artist": "Houssain tork", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tbourida_Moroccan_folklore_fantasy.jpg"}, "tbourida-3": {"title": "Horsemen, Morocco.jpg", "artist": "flowcomm", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Horsemen,_Morocco.jpg"}, "klopse-1": {"title": "Kaapse Klopse in Cape Town (2017).jpg", "artist": "Olga Ernst", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kaapse_Klopse_in_Cape_Town_(2017).jpg"}, "klopse-2": {"title": "Kaapse Klopse marching through Cape Town (2017).jpg", "artist": "Olga Ernst", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kaapse_Klopse_marching_through_Cape_Town_(2017).jpg"}, "klopse-3": {"title": "Minstrels - Cape Town, South Africa (4028590551).jpg", "artist": "South African Tourism from South Africa", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Minstrels_-_Cape_Town,_South_Africa_(4028590551).jpg"}, "goroka2-1": {"title": "Mt Hagen Cultural Show PNG 2008.jpg", "artist": "Jialiang Gao (peace-on-earth.org)", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mt_Hagen_Cultural_Show_PNG_2008.jpg"}, "goroka2-2": {"title": "Mount Hagen Cultural Show, Papua New Guinea, 2009.jpg", "artist": "Yves Picq", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mount_Hagen_Cultural_Show,_Papua_New_Guinea,_2009.jpg"}, "goroka2-3": {"title": "(Mount Hagen cultural show in Papua New Guinea) - DPLA - 4d5984e556a57ca49a252e03ef49c319.jpg", "artist": "Carlquist, Sherwin John, 1930-2021", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:(Mount_Hagen_cultural_show_in_Papua_New_Guinea)_-_DPLA_-_4d5984e556a57ca49a252e03ef49c319.jpg"}, "cheungchau-1": {"title": "Bun festival Flying colors parade Cheung Chau.jpg", "artist": "Laszlo Ilyes from Cleveland, Ohio, USA", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bun_festival_Flying_colors_parade_Cheung_Chau.jpg"}, "cheungchau-2": {"title": "CheungChaubun mountain.jpg", "artist": "．怪貓．", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:CheungChaubun_mountain.jpg"}, "cheungchau-3": {"title": "Cheung Chau Ping-on Buns 20180515.jpg", "artist": "Will629", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cheung_Chau_Ping-on_Buns_20180515.jpg"}, "philippines-1": {"title": "Kalibo Ati-Atihan Festival, Philippines.jpg", "artist": "Elisolidum", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kalibo_Ati-Atihan_Festival,_Philippines.jpg"}, "philippines-2": {"title": "A Parade-Goer At The Kalibo Ati-Atihan Festival in the Philippines.jpg", "artist": "Elisolidum", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:A_Parade-Goer_At_The_Kalibo_Ati-Atihan_Festival_in_the_Philippines.jpg"}, "philippines-3": {"title": "A Child In His Colorful Attire At Kalibo Ati-Atihan Festival, Philippines.jpg", "artist": "Elisolidum", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:A_Child_In_His_Colorful_Attire_At_Kalibo_Ati-Atihan_Festival,_Philippines.jpg"}, "maslenitsa-1": {"title": "Celebration of Spring Equinox and Maslenitsa.jpg", "artist": "Lia Jarysh", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Celebration_of_Spring_Equinox_and_Maslenitsa.jpg"}, "maslenitsa-2": {"title": "Чучело Масленицы в Прощеное воскресение. Киров.jpg", "artist": "Новинская Г.", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%83%D1%87%D0%B5%D0%BB%D0%BE_%D0%9C%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D1%8B_%D0%B2_%D0%9F%D1%80%D0%BE%D1%89%D0%B5%D0%BD%D0%BE%D0%B5_%D0%B2%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5._%D0%9A%D0%B8%D1%80%D0%BE%D0%B2.jpg"}, "maslenitsa-3": {"title": "Хрестианский праздник Масленица.jpg", "artist": "ХВикт", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA_%D0%9C%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%86%D0%B0.jpg"}, "iceland-1": {"title": "Thorramatur.jpg", "artist": "The blanz", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Thorramatur.jpg"}, "iceland-2": {"title": "Kopavogsblotid.jpg", "artist": "Fannar182", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kopavogsblotid.jpg"}, "iceland-3": {"title": "Rúgbrauð and Flatbrauð.jpg", "artist": "The blanz", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:R%C3%BAgbrau%C3%B0_and_Flatbrau%C3%B0.jpg"}, "kenya-1": {"title": "Donkey Race (110).jpg", "artist": "Antony Trivet", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Donkey_Race_(110).jpg"}, "kenya-2": {"title": "Boutres de Lamu.JPG", "artist": "FredD", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Boutres_de_Lamu.JPG"}, "kenya-3": {"title": "Donkey Race (58).jpg", "artist": "Antony Trivet", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Donkey_Race_(58).jpg"}, "midsummer-1": {"title": "Midsommar Pole - Maypole in Sweden.jpg", "artist": "01tonythomas", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Midsommar_Pole_-_Maypole_in_Sweden.jpg"}, "midsummer-2": {"title": "Midsommar Edsbro.JPG", "artist": "Pieter Kuiper", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Midsommar_Edsbro.JPG"}, "midsummer-3": {"title": "Majstångsresning, Sätra by, 2016.jpg", "artist": "Axel Pettersson", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Majst%C3%A5ngsresning,_S%C3%A4tra_by,_2016.jpg"}, "henley-1": {"title": "Henley on todd bathtub.jpg", "artist": "Mark Marathon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_bathtub.jpg"}, "henley-2": {"title": "Henley on todd surf ski.jpg", "artist": "Mark Marathon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_surf_ski.jpg"}, "henley-3": {"title": "Henley on todd rail.jpg", "artist": "Mark Marathon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Henley_on_todd_rail.jpg"}, "naadam-1": {"title": "Young Naadam Horse Racers in Mongolia - 2010.jpg", "artist": "FischerFotos", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Young_Naadam_Horse_Racers_in_Mongolia_-_2010.jpg"}, "naadam-2": {"title": "Multionational servicemembers participate in a Naadam Festival during Khaan Quest 2016. (Image 1 of 6) 160603-N-WI365-009.jpg", "artist": "Petty Officer 3rd Class Marc Castaneda", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Multionational_servicemembers_participate_in_a_Naadam_Festival_during_Khaan_Quest_2016._(Image_1_of_6)_160603-N-WI365-009.jpg"}, "naadam-3": {"title": "Mongolian Armed Forces share culture during KQ14 140627-M-UY849-097.jpg", "artist": "Cpl. Alyssa N. Gunton", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mongolian_Armed_Forces_share_culture_during_KQ14_140627-M-UY849-097.jpg"}, "kukeri-1": {"title": "Surva Festival - Bulgarian Kukeri (Pernik, Bulgaria).jpg", "artist": "Dachegraphy", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surva_Festival_-_Bulgarian_Kukeri_(Pernik,_Bulgaria).jpg"}, "kukeri-2": {"title": "Surva festival Bulgaria 2023 07.jpg", "artist": "Sjordanov", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surva_festival_Bulgaria_2023_07.jpg"}, "kukeri-3": {"title": "Surva festival Bulgaria 2023 02.jpg", "artist": "Sjordanov", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surva_festival_Bulgaria_2023_02.jpg"}, "binche-1": {"title": "Gilles lors du Carnaval de Binche.jpg", "artist": "Cyfray", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Gilles_lors_du_Carnaval_de_Binche.jpg"}, "binche-2": {"title": "0 Binche - Les Gilles le jour du mardi gras (1).JPG", "artist": "Jean-Pol GRANDMONT", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:0_Binche_-_Les_Gilles_le_jour_du_mardi_gras_(1).JPG"}, "binche-3": {"title": "Gille de Binche masqué, portrait.jpg", "artist": "Henri Picot", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Gille_de_Binche_masqu%C3%A9,_portrait.jpg"}, "trinidad-1": {"title": "Trinidad Carnival-4867.jpg", "artist": "Idobi", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Trinidad_Carnival-4867.jpg"}, "trinidad-2": {"title": "MoKo Jumbie.jpg", "artist": "Abreauna", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:MoKo_Jumbie.jpg"}, "trinidad-3": {"title": "Trinidad Carnival-4859.jpg", "artist": "Idobi", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Trinidad_Carnival-4859.jpg"}, "douz-1": {"title": "Camels at Festival of the Sahara.jpg", "artist": "McKay Savage", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Camels_at_Festival_of_the_Sahara.jpg"}, "douz-2": {"title": "Festival douz bousaadiya cheima fezzani.jpg", "artist": "Cheima fezzani", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Festival_douz_bousaadiya_cheima_fezzani.jpg"}, "douz-3": {"title": "Festival Sahara Douz.JPG", "artist": "Yamen", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Festival_Sahara_Douz.JPG"}, "sbts-1": {"title": "Sculpture by the Sea Bondi, Sydney, 2026, 07.jpg", "artist": "Chris Olszewski", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sculpture_by_the_Sea_Bondi,_Sydney,_2026,_07.jpg"}, "sbts-2": {"title": "Sculpture by the Sea Bondi, Sydney, 2026, 04.jpg", "artist": "Chris Olszewski", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sculpture_by_the_Sea_Bondi,_Sydney,_2026,_04.jpg"}, "sbts-3": {"title": "Mark's Park, Tamarama, during Sculptures by the Sea 2011 - panoramio.jpg", "artist": "John Gillmore", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mark%27s_Park,_Tamarama,_during_Sculptures_by_the_Sea_2011_-_panoramio.jpg"}, "darkmofo-1": {"title": "Dark Mofo + City of Hobart, Winter Feast, Dark Mofo 2019. - 48064061601.jpg", "artist": "DarkLab Media", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Dark_Mofo_%2B_City_of_Hobart,_Winter_Feast,_Dark_Mofo_2019._-_48064061601.jpg"}, "darkmofo-2": {"title": "Dark Mofo 2014 Nude Solstice Swim.jpg", "artist": "DarkLab Media", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Dark_Mofo_2014_Nude_Solstice_Swim.jpg"}, "darkmofo-3": {"title": "OGOH-OGOH, Dark Mofo 2019. - 48112693536.jpg", "artist": "DarkLab Media", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:OGOH-OGOH,_Dark_Mofo_2019._-_48112693536.jpg"}, "hornbill-1": {"title": "Hornbill Festival, Pix by Vikramjit Kakati.jpg", "artist": "Vikramjit Kakati", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Hornbill_Festival,_Pix_by_Vikramjit_Kakati.jpg"}, "hornbill-2": {"title": "Hornbill Festival Nagaland 01.jpg", "artist": "Kaushik Mishra", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Hornbill_Festival_Nagaland_01.jpg"}, "hornbill-3": {"title": "Konyak woman, Hornbill Festival.jpg", "artist": "Avantikac98", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Konyak_woman,_Hornbill_Festival.jpg"}, "theyyam-1": {"title": "Theyyam at kadachira Mandothum Kavu 3.jpg", "artist": "Shagil Kannur", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Theyyam_at_kadachira_Mandothum_Kavu_3.jpg"}, "theyyam-2": {"title": "Theyyam of Kerala by Shagil Kannur (41).jpg", "artist": "Shagil Kannur", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Theyyam_of_Kerala_by_Shagil_Kannur_(41).jpg"}, "theyyam-3": {"title": "Agnigulikan Theyyam Performer on Fire.jpg", "artist": "Ramesh Lalwani", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Agnigulikan_Theyyam_Performer_on_Fire.jpg"}, "pingxi-1": {"title": "平溪天燈節1 鄭惠霙.jpg", "artist": "Vickie399 鄭惠霙", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%B3%E6%BA%AA%E5%A4%A9%E7%87%88%E7%AF%801_%E9%84%AD%E6%83%A0%E9%9C%99.jpg"}, "pingxi-2": {"title": "Pingxi Sky Lantern Festival 2014 in Taiwan.jpg", "artist": "Jirka Matousek", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Pingxi_Sky_Lantern_Festival_2014_in_Taiwan.jpg"}, "pingxi-3": {"title": "平溪天燈節.JPG", "artist": "Lenovo-lin", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%B3%E6%BA%AA%E5%A4%A9%E7%87%88%E7%AF%80.JPG"}};
 
 /* Random round order on every new visit. Neighbouring rounds come from different regions where possible,
    and the order is remembered for this tab so a refresh mid-game doesn't reshuffle. */
 (function shuffleRounds(){
-  const KEY='itf-order-v1', n=GAME.length;
+  const KEY='itf-order-v2', n=GAME.length;
   let order=null;
   try{ const s=JSON.parse(sessionStorage.getItem(KEY)); if(Array.isArray(s)&&s.length===n&&new Set(s).size===n) order=s; }catch(e){}
   if(!order){
-    const idx=[...Array(n).keys()];
-    for(let attempt=0; attempt<5000; attempt++){
-      for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
-      if(idx.every((v,i)=>i===0||GAME[v].reg!==GAME[idx[i-1]].reg)) break;
-    }
-    order=idx.slice();
+    /* Random greedy fill: each round must come from a different region than the one before
+       (so the same country is never back to back). Retries a few times, then falls back to always
+       taking from the region with the most rounds left, which always succeeds. */
+    const regOf=v=>GAME[v].reg, rnd=a=>a[Math.floor(Math.random()*a.length)];
+    const build=strict=>{
+      const pool=[...Array(n).keys()], out=[];
+      while(pool.length){
+        const prev=out.length?regOf(out[out.length-1]):null;
+        let ok=pool.filter(v=>regOf(v)!==prev);
+        if(!ok.length) return null;
+        if(strict){ const cnt={}; ok.forEach(v=>cnt[regOf(v)]=(cnt[regOf(v)]||0)+1);
+          const mx=Math.max(...Object.values(cnt)); ok=ok.filter(v=>cnt[regOf(v)]===mx); }
+        const pick=rnd(ok); out.push(pick); pool.splice(pool.indexOf(pick),1);
+      }
+      return out;
+    };
+    for(let t=0;t<500&&!order;t++) order=build(false);
+    if(!order) order=build(true)||[...Array(n).keys()];
     try{ sessionStorage.setItem(KEY,JSON.stringify(order)); }catch(e){}
   }
   const copy=GAME.slice(); order.forEach((v,i)=>GAME[i]=copy[v]);
 })();
-function reshuffle(){ try{ sessionStorage.removeItem('itf-order-v1'); }catch(e){} location.href=location.pathname; }
+function reshuffle(){ try{ sessionStorage.removeItem('itf-order-v2'); }catch(e){} location.href=location.pathname; }
 
 const TIMER_SECONDS = 90;
 const stage=document.getElementById('stage'), dotsWrap=document.getElementById('dots'),
@@ -1351,22 +1292,23 @@ function photoHTML(q,k){
 }
 function creditsHTML(q){
   const rows=[0,1,2].map(k=>CREDITS[`${q.k}-${k+1}`]).map((c,k)=>c?`<li>Exhibit ${k+1}: <a href="${esc(c.page||'#')}" target="_blank" rel="noopener">${esc(c.title)}</a>${c.artist?' by '+esc(c.artist):''}${c.lic?' · '+esc(c.lic):''}</li>`:'').join('');
-  return `<details class="credits"><summary>📷 Photo credits (Wikimedia Commons)</summary><ol>${rows}</ol></details>`;
+  const film=(q.film&&q.film.credits||[]).map(c=>`<li>Film: <a href="${esc(c.page||'#')}" target="_blank" rel="noopener">${esc(c.title)}</a>${c.artist?' by '+esc(c.artist):''}${c.lic?' · '+esc(c.lic):''}</li>`).join('');
+  return `<details class="credits"><summary>📷 Photo${q.film?' and film':''} credits (Wikimedia Commons)</summary><ol>${rows}${film}</ol></details>`;
 }
 
 function buildSlides(){
   const intro=document.createElement('section');
   intro.className='slide'; intro.dataset.i=-1;
-  const flags=[...new Set(GAME.map(q=>q.flag))].join(' ');
+  const flags=[...new Set(GAME.map(q=>q.flag))].join(' '), nCo=new Set(GAME.map(q=>q.co)).size;
   intro.innerHTML=`
     <div class="sheet intro">
-      <div class="kicker">★ World Edition · ${GAME.length} festivals · ${GAME.length} countries ★</div>
+      <div class="kicker">★ World Edition · ${GAME.length} festivals · ${nCo} countries ★</div>
       <h1>Identify the <span>Festival</span></h1>
       <p class="lead">Pack your passport! Every round takes you to a real celebration somewhere on Earth: fire, mud, lemons, lanterns, devils and donkeys. Study the photos, crack the clues, then name the <b>festival</b> and the <b>country</b> where it happens.</p>
       <div class="flags" aria-hidden="true">${flags}</div>
       <ul class="rules">
         <li><b>👆 Add players first:</b> use <b>＋ Add Player</b> on the score card above and type each name. Any number of players fits.</li>
-        <li><b>🌍 One festival per country:</b> ${GAME.length} festivals from ${GAME.length} different countries on every continent, dealt in a new random order each visit.</li>
+        <li><b>🌍 Around the world:</b> ${GAME.length} festivals from ${nCo} countries on every continent, dealt in a new random order each visit. A country can come up more than once, so don't rule anywhere out!</li>
         <li><b>📷 Exhibits:</b> each round has three real photos of the festival. Click any photo to enlarge it.</li>
         <li><b>🔎 Clues:</b> all three clues are on show from the start. The first is the hardest, the third the easiest.</li>
         <li><b>💡 Hint:</b> stuck on the country? It shows a famous <b>food</b>, <b>landmark</b> and <b>person</b> from there.</li>
@@ -1376,7 +1318,7 @@ function buildSlides(){
       </ul>
       <button class="act begin" id="beginBtn">✈ Start the World Tour</button>
       <button class="act" id="shuffleBtn" title="Deal the rounds in a new random order">🔀 Shuffle rounds</button>
-      <div class="foot">Version: 02 Dec 2026 22:41 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
+      <div class="foot">Version: 03 Dec 2026 18:51 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
     </div>`;
   stage.appendChild(intro);
 
@@ -1394,6 +1336,7 @@ function buildSlides(){
         <div class="wall" style="--n:3">${[0,1,2].map(k=>photoHTML(q,k)).join('')}</div>
         <div class="clips">${q.c.map((c,k)=>`<div class="clip" data-clip="${k}"><span class="n">${k+1}</span><span>${esc(c)}</span></div>`).join('')}</div>
         <div class="actions">
+          ${q.film?'<button class="act watch" data-a="watch" title="Full-screen film with sound (W)">▶ Step Inside</button>':''}
           <button class="act hint" data-a="hint">💡 Hint</button>
           <button class="act answer" data-a="answer">🎉 Reveal Answer</button>
           <span class="feedback" data-fb></span>
@@ -1406,7 +1349,8 @@ function buildSlides(){
             <div class="hitem"><span class="ic">👤</span><span><b>Famous person</b>${esc(q.h.person)}</span></div>
           </div>
         </div>
-        <div class="answerbox" data-ans>
+        <div class="ansmodal" data-ans><div class="answerbox" role="dialog" aria-label="Answer">
+          <button class="ans-close" data-a="close">✕ Back to photos</button>
           <div class="ans-top">
             <div class="pstamp"><span class="fl">${q.flag}</span><span class="cn">${esc(q.co.replace(/\s*\(.*\)/,""))}</span><span class="ok">★ VISITED ★</span></div>
             <div>
@@ -1417,12 +1361,20 @@ function buildSlides(){
           <div class="ans-cols">
             <div><h4>The story of the festival</h4><p>${esc(q.e)}</p></div>
           </div>
-          ${creditsHTML(q)}
-        </div>
+          <div class="ans-foot">
+            ${creditsHTML(q)}
+            <button class="act" data-a="close">✕ Back to photos</button>
+            <button class="act clue" data-a="next">${i===GAME.length-1?'Final Scores ›':'Next Round ›'}</button>
+          </div>
+        </div></div>
       </div>`;
     stage.appendChild(s);
     s.querySelector('[data-a="hint"]').onclick=()=>toggleHint(i);
     s.querySelector('[data-a="answer"]').onclick=()=>revealAnswer(i);
+    s.querySelectorAll('[data-a="close"]').forEach(b=>b.onclick=()=>closeAnswer(i));
+    s.querySelector('[data-a="next"]').onclick=()=>nextBtn.click();
+    s.querySelector('[data-ans]').onclick=e=>{ if(e.target.matches('.ansmodal')) closeAnswer(i); };
+    if(q.film) s.querySelector('[data-a="watch"]').onclick=()=>openFilm(i);
     s.querySelectorAll('.polaroid').forEach(p=>p.onclick=()=>openLightbox(p));
   });
 
@@ -1446,8 +1398,8 @@ function buildSlides(){
   t.querySelector('#clearBtn').onclick=()=>{ if(confirm('Reset every player score to 0?')){ players.forEach(p=>p.score=0); save(); renderPlayers(); renderTally(); } };
 
   buildDots();
-  const hm=location.hash.match(/^#r(\d+)$/);
-  showSlide(hm ? Math.min(Math.max(+hm[1]-1,0),GAME.length-1) : -1);
+  const hm=location.hash.match(/^#r(\d+)$/), hk=location.hash.match(/^#k=([\w-]+)$/), ki=hk?GAME.findIndex(g=>g.k===hk[1]):-1;
+  showSlide(ki>=0 ? ki : hm ? Math.min(Math.max(+hm[1]-1,0),GAME.length-1) : -1);
 }
 
 function slideEl(i){ return stage.querySelector(`.slide[data-i="${i}"]`); }
@@ -1462,8 +1414,9 @@ function revealAnswer(i){
   s.querySelector('[data-fb]').textContent='';
   s.classList.remove('urgent','timesup');
   if(first){ sfx.stamp(); setTimeout(sfx.fanfare,250); setTimeout(()=>confetti(s.querySelector('.pstamp')),120); }
-  setTimeout(()=>s.querySelector('[data-ans]').scrollIntoView({behavior:'smooth',block:'nearest'}),80);
+  closeFilm(true);
 }
+function closeAnswer(i){ slideEl(i).querySelector('[data-ans]').classList.remove('show'); }
 function openLightbox(p){
   const img=p.querySelector('img'); if(!img) return;
   lightbox.innerHTML='';
@@ -1473,6 +1426,68 @@ function openLightbox(p){
   lightbox.classList.add('show');
 }
 lightbox.onclick=()=>{ lightbox.classList.remove('show'); lightbox.innerHTML=''; };
+
+/* ---------- Step Inside: full-screen film with sound ---------- */
+const immersive=document.getElementById('immersive'), film=immersive.querySelector('video'), fxCanvas=immersive.querySelector('canvas'), fx=fxCanvas.getContext('2d');
+const imm=n=>immersive.querySelector(`[data-imm-${n}]`);
+let filmRound=-1, filmTimers=[], volRAF=null, fxRAF=null, sparks=[], clockId=null, filmMuted=false;
+function fadeVolume(to,ms,done){
+  cancelAnimationFrame(volRAF); const from=film.volume, t0=performance.now();
+  const step=now=>{ const p=Math.min(1,(now-t0)/ms); film.volume=from+(to-from)*p*p*(3-2*p);
+    if(p<1) volRAF=requestAnimationFrame(step); else if(done) done(); };
+  volRAF=requestAnimationFrame(step);
+}
+function openFilm(i){
+  const q=GAME[i]; if(!q.film) return;
+  closeFilm(true); filmRound=i;
+  immersive.className='show'; immersive.setAttribute('aria-hidden','false');
+  imm('tag').textContent=`▶ Step Inside · Round ${i+1}`;
+  imm('end').classList.remove('on'); imm('prog').style.width='0';
+  film.src=q.film.src; film.poster=''; film.currentTime=0; film.volume=0;
+  filmMuted=muted; film.muted=filmMuted; imm('mute').textContent=filmMuted?'🔇 Sound off':'🔊 Sound on';
+  requestAnimationFrame(()=>immersive.classList.add('open'));           // cinema bars slide in
+  imm('title').classList.add('on');
+  filmTimers.push(setTimeout(()=>{ imm('title').classList.remove('on'); }, 1900));
+  filmTimers.push(setTimeout(()=>{ immersive.classList.add('playing'); film.play().catch(()=>{}); fadeVolume(1,3500); }, 1500));
+  startSparks(q.film.fx);
+  const tick=()=>{ const d=slideEl(i).querySelector('[data-timer] .dial b'), w=slideEl(i).querySelector('[data-timer]');
+    const c=imm('clock'); c.textContent=revealed[i]?'':'⏱ '+d.textContent; c.classList.toggle('warn',w.classList.contains('warn')); };
+  tick(); clockId=setInterval(tick,250);
+}
+function closeFilm(instant){
+  if(!immersive.classList.contains('show')) return;
+  filmTimers.forEach(clearTimeout); filmTimers=[]; clearInterval(clockId);
+  const finish=()=>{ film.pause(); film.removeAttribute('src'); film.load(); immersive.className=''; immersive.setAttribute('aria-hidden','true');
+    stopSparks(); imm('title').classList.remove('on'); filmRound=-1; };
+  if(instant) return finish();
+  immersive.classList.remove('open','playing'); fadeVolume(0,700,finish);
+}
+film.addEventListener('timeupdate',()=>{ if(film.duration) imm('prog').style.width=(film.currentTime/film.duration*100)+'%'; });
+film.addEventListener('ended',()=>{ imm('end').classList.add('on'); });
+imm('again').onclick=()=>{ imm('end').classList.remove('on'); film.currentTime=0; film.volume=0; film.play().catch(()=>{}); fadeVolume(1,2500); };
+immersive.querySelectorAll('[data-imm-close]').forEach(b=>b.onclick=()=>closeFilm());
+imm('mute').onclick=()=>{ filmMuted=!filmMuted; film.muted=filmMuted; imm('mute').textContent=filmMuted?'🔇 Sound off':'🔊 Sound on'; };
+/* drifting embers/sparks over the film, so it feels like standing near the fire */
+function startSparks(kind){
+  stopSparks(); if(!kind || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dpr=devicePixelRatio||1; fxCanvas.width=innerWidth*dpr; fxCanvas.height=innerHeight*dpr; fx.setTransform(dpr,0,0,dpr,0,0);
+  const spawn=y=>({x:Math.random()*innerWidth,y:y??innerHeight+10,r:.8+Math.random()*2.2,vy:.4+Math.random()*1.3,vx:(Math.random()-.5)*.5,ph:Math.random()*6,life:0,max:220+Math.random()*260});
+  sparks=Array.from({length:70},()=>spawn(Math.random()*innerHeight));
+  const step=()=>{
+    fx.clearRect(0,0,innerWidth,innerHeight);
+    for(const s of sparks){
+      s.life++; s.ph+=.05; s.y-=s.vy; s.x+=s.vx+Math.sin(s.ph)*.4;
+      const a=Math.max(0,Math.min(1,s.life/40))*Math.max(0,1-s.life/s.max)*(.6+.4*Math.sin(s.ph*3));
+      const g=fx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*4);
+      g.addColorStop(0,`rgba(255,220,140,${a})`); g.addColorStop(.35,`rgba(255,120,30,${a*.7})`); g.addColorStop(1,'rgba(255,60,0,0)');
+      fx.fillStyle=g; fx.beginPath(); fx.arc(s.x,s.y,s.r*4,0,Math.PI*2); fx.fill();
+      if(s.life>s.max||s.y<-20) Object.assign(s,spawn());
+    }
+    fxRAF=requestAnimationFrame(step);
+  };
+  fxRAF=requestAnimationFrame(step);
+}
+function stopSparks(){ cancelAnimationFrame(fxRAF); fxRAF=null; sparks=[]; fx.clearRect(0,0,fxCanvas.width,fxCanvas.height); }
 
 /* ---------- dots ---------- */
 function buildDots(){
@@ -1506,7 +1521,7 @@ function startTimer(i){
 
 /* ---------- navigation ---------- */
 function showSlide(i){
-  stopTimer(); current=i;
+  stopTimer(); closeFilm(true); stage.querySelectorAll('[data-ans].show').forEach(m=>m.classList.remove('show')); current=i;
   try{ history.replaceState(null,'', i>=0&&i<GAME.length ? '#r'+(i+1) : location.pathname); }catch(e){}
   const isIntro=i===-1, isTally=i===GAME.length;
   stage.querySelectorAll('.slide').forEach(s=>s.classList.toggle('active',+s.dataset.i===i));
@@ -1525,13 +1540,20 @@ prevBtn.onclick=()=>{ if(current>0) showSlide(current-1); else if(current===0) s
 nextBtn.onclick=()=>{ if(current<GAME.length) showSlide(current+1); };
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT') return;
-  if(e.key==='Escape'){ lightbox.classList.remove('show'); lightbox.innerHTML=''; return; }
+  if(e.key==='Escape'){
+    if(immersive.classList.contains('show')) return closeFilm();
+    if(lightbox.classList.contains('show')){ lightbox.classList.remove('show'); lightbox.innerHTML=''; return; }
+    if(current>=0&&current<GAME.length) closeAnswer(current);
+    return;
+  }
+  if(immersive.classList.contains('show')) return;
   if(e.key==='ArrowRight') nextBtn.click();
   if(e.key==='ArrowLeft') prevBtn.click();
   if(current>=0 && current<GAME.length){
     const k=e.key.toLowerCase();
     if(k==='h') toggleHint(current);
     if(k==='a') revealAnswer(current);
+    if(k==='w' && GAME[current].film) openFilm(current);
   }
 });
 
