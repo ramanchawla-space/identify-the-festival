@@ -125,24 +125,6 @@
   "lic": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tarian_ogoh-ogoh_or_Ogoh_-_ogoh_dance.jpg"
  },
- "fallas-1": {
-  "title": "Falles 16-03-2023 Valencia 01.jpg",
-  "artist": "Ausias8000",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Falles_16-03-2023_Valencia_01.jpg"
- },
- "fallas-2": {
-  "title": "Falla valencia 2006-03-19.jpg",
-  "artist": "Rafa Castillo (rafolas).",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Falla_valencia_2006-03-19.jpg"
- },
- "fallas-3": {
-  "title": "Spanish girl at Las Fallas (Valencia Spain Spring Festival) 2013.jpg",
-  "artist": "keith ellwood from Valencia    Spain, Spain",
-  "lic": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Spanish_girl_at_Las_Fallas_(Valencia_Spain_Spring_Festival)_2013.jpg"
- },
  "venice-1": {
   "title": "Carnevale di Venezia Masks 2010.jpg",
   "artist": "Unofeld781",
@@ -808,5 +790,23 @@
   "artist": "Lenovo-lin",
   "lic": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%B3%E6%BA%AA%E5%A4%A9%E7%87%88%E7%AF%80.JPG"
+ },
+ "sanfermin-1": {
+  "title": "Chupinazo8.jpg",
+  "artist": "www.viajar24h.com",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chupinazo8.jpg"
+ },
+ "sanfermin-2": {
+  "title": "Sanfermines Vaquillas Pamplona 01.jpg",
+  "artist": "Baltasar García",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sanfermines_Vaquillas_Pamplona_01.jpg"
+ },
+ "sanfermin-3": {
+  "title": "Encierro del10 de julio (5930478984).jpg",
+  "artist": "Asier Solana Bermejo",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Encierro_del10_de_julio_(5930478984).jpg"
  }
 }

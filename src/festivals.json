@@ -129,7 +129,7 @@
   "when": "July / August (Esala full moon)",
   "c": [
    "For ten nights around a midsummer full moon, dozens of elephants in glittering robes covered in lights parade through a city in the hills.",
-   "The lead elephant carries a golden casket holding a sacred relic said to be over 2,000 years old.",
+   "The lead elephant carries the golden casket of a sacred relic said to be over 2,000 years old.",
    "Whip-crackers clear the road, followed by fire-twirlers, drummers and dancers in silver-beaded costumes."
   ],
   "h": {
@@ -219,24 +219,24 @@
   }
  },
  {
-  "k": "fallas",
+  "k": "sanfermin",
   "reg": "Europe",
-  "f": "Las Fallas",
-  "aka": "Falles, in Valencia",
+  "f": "San Fermín (the Running of the Bulls)",
+  "aka": "Sanfermines, in Pamplona",
   "co": "Spain",
   "flag": "🇪🇸",
-  "when": "15–19 March",
+  "when": "6–14 July",
   "c": [
-   "For five days in March, the streets fill with giant satirical sculptures, some taller than a 5-storey building.",
-   "Every day at 2 pm, a deafening firecracker 'concert' shakes the main square.",
-   "On the night of a saint's feast day almost all of them are burned. Just one figure is saved from the flames by public vote."
+   "The party starts at noon on its first day, when a rocket is fired from a town-hall balcony and a packed square raises tens of thousands of red scarves.",
+   "For nine days almost everyone dresses the same: white from head to toe, with a red sash at the waist and a red scarf at the neck.",
+   "Every morning at 8 am, runners sprint along about 850 metres of narrow cobbled streets just ahead of six charging bulls, all the way into the bullring."
   ],
   "h": {
-   "food": "Paella (born in this very region), tapas and churros",
+   "food": "Tapas, tortilla de patatas and churros dipped in thick hot chocolate",
    "place": "Gaudí's still-unfinished basilica, the Sagrada Família",
    "person": "Pablo Picasso"
   },
-  "e": "Carpenters once burned their old wood and lamp-stands on St Joseph's Day, the feast of their patron saint. Over the centuries the bonfires became giant cardboard, wood and polystyrene monuments (fallas) that poke fun at politicians and celebrities. The final night, La Cremà, turns hundreds of them to ash. UNESCO listed the festival in 2016.",
+  "e": "Pamplona's festival honours Saint Fermín, co-patron saint of the region of Navarre. The morning bull run (encierro) began as the way to move bulls from the corrals to the bullring for the evening fight, and young men started running in front of them. Ernest Hemingway made it world-famous in his 1926 novel The Sun Also Rises. The festival ends at midnight on 14 July, when the crowd holds up candles and sings 'Pobre de mí' ('Poor me').",
   "ci": {
    "capital": "Madrid",
    "lang": "Spanish (plus Catalan, Galician and Basque in their regions)",
@@ -245,14 +245,20 @@
    "fact": "Its national anthem, the Marcha Real, has no official words."
   },
   "film": {
-   "src": "media/fallas-film.mp4",
-   "fx": "embers",
+   "src": "media/sanfermin-film.mp4",
+   "fx": "dust",
    "credits": [
     {
-     "title": "Mascletà Falles 2008.ogv",
-     "artist": "Burjatoni",
-     "lic": "CC BY 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Masclet%C3%A0_Falles_2008.ogv"
+     "title": "Folding Of The Bulls, Pamplona, Spain (Universal Newsreel, 1960)",
+     "artist": "Universal-International News",
+     "lic": "Public domain",
+     "page": "https://archive.org/details/CEP243"
+    },
+    {
+     "title": "San Fermin 2024 Lesaka.webm (sound)",
+     "artist": "Xorino",
+     "lic": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:San_Fermin_2024_Lesaka.webm"
     }
    ]
   }
@@ -469,7 +475,7 @@
   "c": [
    "In a mining city nearly 4 km above sea level, dancers in horned devil masks and heavy costumes lead a 4 km procession.",
    "The 'Devil Dance' tells how an archangel defeats the seven deadly sins.",
-   "Dancers finish at a hilltop shrine, some crawling the last stretch on their knees. UNESCO listed the carnival in 2001."
+   "Dancers finish at a shrine built over an old mine entrance, some crawling the last stretch on their knees. UNESCO listed the carnival in 2001."
   ],
   "h": {
    "food": "Salteñas (juicy baked pastries) and purple-corn api",
@@ -614,7 +620,7 @@
   "flag": "🇲🇦",
   "when": "Summer festivals (moussems)",
   "c": [
-   "Up to 15 riders gallop side by side, then fire their old gunpowder muskets in one single blast.",
+   "A line of riders gallops side by side, then fire their old gunpowder muskets in one single blast.",
    "Each troupe is judged on how perfectly all the shots ring out as one.",
    "UNESCO listed this horseback art in 2021. It's the highlight of summer pilgrimage fairs."
   ],
@@ -785,7 +791,7 @@
   "flag": "🇲🇳",
   "when": "11–13 July",
   "c": [
-   "The jockeys are children, some as young as five, racing half-wild horses up to 25 km across open grassland.",
+   "The jockeys are children, some as young as five, racing half-wild horses up to about 30 km across open grassland.",
    "Winning wrestlers do a slow 'eagle dance', flapping their arms, and wear tiny open-backed jackets so no woman can secretly compete.",
    "Its nickname means 'the three games of men': wrestling, archery and horse racing."
   ],
@@ -805,7 +811,7 @@
   "flag": "🇧🇬",
   "when": "Late January",
   "c": [
-   "Thousands of men in huge furry costumes, wooden masks and up to 80 kg of bells dance through the streets to scare off evil spirits.",
+   "Thousands of men in huge furry costumes and wooden masks, some outfits weighing up to 80 kg with their bells, dance through the streets to scare off evil spirits.",
    "The heaviest bells hang from the dancers' belts, and the louder the clanging, the better the year's harvest is meant to be.",
    "Some groups act out a mock wedding, with a man playing the bride, followed by a ritual ploughing of the fields."
   ],
@@ -915,7 +921,7 @@
   "flag": "🇮🇳",
   "when": "1–10 December",
   "c": [
-   "Every December, 17 hill tribes gather in a heritage village where each tribe has built its own traditional thatched meeting house.",
+   "Every December, a whole state's hill tribes gather in a heritage village where each tribe has built its own traditional thatched meeting house.",
    "Warriors wear headdresses made with the feathers of a big bird with a huge, horn-topped beak, plus necklaces of boar tusks, and leap into war dances with spears and giant log drums.",
    "One famous event is a chilli-eating contest using a local pepper that was once rated the hottest in the world."
   ],
@@ -968,7 +974,7 @@
   "c": [
    "For about three weeks each spring, a 2 km clifftop walk between two beaches becomes a free open-air art gallery.",
    "More than 100 sculptures stand on sandstone rocks, grass and sand, with surf crashing behind them. Hundreds of thousands of people walk the trail.",
-   "It began in 1997 as a one-day show, dreamed up by a man inspired by a sculpture park he'd seen in Europe. The walk ends at one of the world's most famous surf beaches."
+   "It began in 1997 as a one-day show, dreamed up by a man inspired by a sculpture park he'd seen in Europe. The walk starts at one of the world's most famous surf beaches."
   ],
   "h": {
    "food": "Lamingtons, Tim Tams and a flat white coffee",
@@ -1018,10 +1024,10 @@
   "aka": "the dance of the gods",
   "co": "India",
   "flag": "🇮🇳",
-  "when": "December – April (temple festival season)",
+  "when": "October – May (temple festival season)",
   "c": [
    "During the dry season, ordinary men, many of them labourers by day, are believed to become living gods for a single night.",
-   "Their faces are painted red, orange and black with rice paste and natural colours, and their headdresses can be taller than a house.",
+   "Their faces are painted red, orange and black with rice paste and natural colours, and some headdresses tower several metres high.",
    "Performers dance through the night to pounding drums. Some wear skirts of coconut fronds and flaming torches, and one fire god leaps into burning embers again and again."
   ],
   "h": {
