@@ -114,10 +114,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Ogoh-ogoh_carried_during_the_Ngrupuk_parade_in_Ubud_10.jpg"
  },
  "ogoh-2": {
-  "title": "Ogoh-Ogoh---how-the-Balinese-see-the-tourist-girls.jpeg",
-  "artist": "Jack Merridew",
+  "title": "Ogoh-Ogoh Tosari.jpg",
+  "artist": "Radio Republik Indonesia",
   "lic": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Ogoh-Ogoh---how-the-Balinese-see-the-tourist-girls.jpeg"
+  "page": "https://commons.wikimedia.org/wiki/File:Ogoh-Ogoh_Tosari.jpg"
  },
  "ogoh-3": {
   "title": "Tarian ogoh-ogoh or Ogoh - ogoh dance.jpg",
@@ -629,24 +629,6 @@
   "lic": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gilles_de_Binche_align%C3%A9s.jpg"
  },
- "trinidad-1": {
-  "title": "Jab Jab.jpg",
-  "artist": "Lesley Granderson",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jab_Jab.jpg"
- },
- "trinidad-2": {
-  "title": "Carnevale Trinidad Schieramento.jpeg",
-  "artist": "Ferullo Michele Sebastiano",
-  "lic": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Carnevale_Trinidad_Schieramento.jpeg"
- },
- "trinidad-3": {
-  "title": "Carnivalgirls.jpg",
-  "artist": "Christianwelsh at en.wikipedia",
-  "lic": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Carnivalgirls.jpg"
- },
  "douz-1": {
   "title": "Camels at Festival of the Sahara.jpg",
   "artist": "McKay Savage",
@@ -808,5 +790,23 @@
   "artist": "SantiagoGG",
   "lic": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Festival_Barriletes_en_Sumpango_Panor%C3%A1mica.jpg"
+ },
+ "barranquilla-1": {
+  "title": "Baile de la Cumbia - Barranquilla.jpg",
+  "artist": "Norma Gòmez",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baile_de_la_Cumbia_-_Barranquilla.jpg"
+ },
+ "barranquilla-2": {
+  "title": "Garabato Carnaval de Barranquilla.jpg",
+  "artist": "Jdvillalobos",
+  "lic": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Garabato_Carnaval_de_Barranquilla.jpg"
+ },
+ "barranquilla-3": {
+  "title": "Carnaval de Barranquilla 2012 - 6964130855.jpg",
+  "artist": "Michele Mariani",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Barranquilla_2012_-_6964130855.jpg"
  }
 }
