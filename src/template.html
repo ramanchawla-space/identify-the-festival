@@ -333,6 +333,7 @@
    ========================================================================= */
 const GAME = /*GAME*/;
 const CREDITS = /*CREDITS*/;
+const PHV = /*PHV*/{}; // short content hash per photo, so browsers fetch a photo again when it changes
 
 /* Random round order on every new visit. Neighbouring rounds come from different regions where possible,
    and the order is remembered for this tab so a refresh mid-game doesn't reshuffle. */
@@ -374,7 +375,7 @@ const revealed = GAME.map(()=>false);      // answer shown?
 const esc = s => String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
 function photoHTML(q,k){
-  return `<figure class="polaroid" data-k="${k}" style="margin:0"><div class="ph"><img src="media/${esc(q.k)}-${k+1}.jpg" alt="Festival photo, exhibit ${k+1}" loading="lazy" onerror="this.closest('.polaroid').remove()"></div><figcaption class="cap">Exhibit ${k+1}</figcaption></figure>`;
+  return `<figure class="polaroid" data-k="${k}" style="margin:0"><div class="ph"><img src="media/${esc(q.k)}-${k+1}.jpg?v=${PHV[q.k+'-'+(k+1)]||''}" alt="Festival photo, exhibit ${k+1}" loading="lazy" onerror="this.closest('.polaroid').remove()"></div><figcaption class="cap">Exhibit ${k+1}</figcaption></figure>`;
 }
 function creditsHTML(q){
   const rows=[0,1,2].map(k=>CREDITS[`${q.k}-${k+1}`]).map((c,k)=>c?`<li>Exhibit ${k+1}: <a href="${esc(c.page||'#')}" target="_blank" rel="noopener">${esc(c.title)}</a>${c.artist?' by '+esc(c.artist):''}${c.lic?' · '+esc(c.lic):''}</li>`:'').join('');
