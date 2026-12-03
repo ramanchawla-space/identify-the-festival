@@ -384,69 +384,57 @@
   }
  },
  {
-  "k": "greenland",
+  "k": "sumpango",
   "reg": "Americas",
-  "f": "National Day (Ullortuneq)",
-  "aka": "'the longest day', in Nuuk and every town",
-  "co": "Greenland (Kingdom of Denmark)",
-  "flag": "🇬🇱",
-  "when": "21 June",
+  "f": "Giant Kite Festival of Sumpango",
+  "aka": "Barriletes Gigantes",
+  "co": "Guatemala",
+  "flag": "🇬🇹",
+  "when": "1 November",
   "c": [
-   "On the longest day of the year, crowds gather in small, colourful towns where the summer sun barely sets.",
-   "Women wear wide collars made of thousands of glass beads, sealskin shorts and tall white boots embroidered up to the thigh. Men wear crisp white anoraks.",
-   "Flags in red and white are raised, choirs sing, and families open their homes for 'kaffemik', serving coffee and cake to anyone who drops in."
+   "On 1 November, crowds pour into a highland town to see huge round artworks of tissue paper and bamboo, some as much as 20 m across.",
+   "Teams of young people spend months gluing thousands of paper pieces into dazzling patterns, often with messages about their country's history and its indigenous culture.",
+   "The giants stand on a field beside the town cemetery, where families visit their graves. Smaller ones are flown, said to carry messages to the dead and chase away evil spirits, as volcanoes look on."
   ],
   "h": {
-   "food": "Suaasat (seal or caribou soup), dried fish and mattak (whale skin)",
-   "place": "An icefjord where icebergs the size of city blocks drift out to sea",
-   "person": "Knud Rasmussen, polar explorer who travelled by dog sled across the Arctic"
+   "food": "Pepián stew, black beans and tamales",
+   "place": "Tikal, where ancient Maya pyramids rise above the jungle",
+   "person": "Rigoberta Menchú, who won the Nobel Peace Prize in 1992"
   },
-  "e": "Greenland's National Day falls on the summer solstice; 'Ullortuneq' means 'the longest day'. It celebrates Greenlandic (Inuit) culture and self-government, which came into effect on this date in 2009. In Nuuk and every town, people gather for flag-raising, speeches, choirs and drum dancing in the national costume, whose beaded collars can take months to make. Then come the 'kaffemik' coffee parties at home.",
+  "e": "In Sumpango, in Sacatepéquez, families honour the dead on All Saints' Day. Local groups build barriletes (kites) from bamboo and tissue paper. The largest, up to around 20 m across, are too big to fly and stand like giant mandalas on the football field beside the cemetery, while smaller ones take to the sky. Folk belief says the kites carry messages to the souls of the departed and keep bad spirits away. Many families also eat fiambre, a cold salad of dozens of ingredients, on this day.",
   "ci": {
-   "capital": "Nuuk",
-   "lang": "Greenlandic (Kalaallisut), plus Danish",
-   "pop": "About 56,000",
-   "cur": "Danish krone (kr)",
-   "fact": "It's the world's largest island, and about 80% of it is covered by ice."
+   "capital": "Guatemala City",
+   "lang": "Spanish (plus 21 Mayan languages)",
+   "pop": "About 18 million",
+   "cur": "Quetzal (Q)",
+   "fact": "Its currency, the quetzal, is named after a brilliant green bird."
   }
  },
  {
-  "k": "gerewol",
-  "reg": "Africa",
-  "f": "Gerewol, the Wodaabe beauty contest",
-  "aka": "held at the Cure Salée gathering, in In-Gall",
-  "co": "Niger",
-  "flag": "🇳🇪",
-  "when": "September (end of the rainy season)",
+  "k": "fastelavn",
+  "reg": "Europe",
+  "f": "Fastelavn",
+  "aka": "the Danish carnival",
+  "co": "Denmark",
+  "flag": "🇩🇰",
+  "when": "February / March (the Sunday seven weeks before Easter)",
   "c": [
-   "At the end of the rainy season, nomadic cattle herders gather on the edge of a vast desert for days of dancing, trading and matchmaking.",
-   "Here it's the men who compete on looks. They paint their faces with yellow ochre, blacken their lips, and wear ostrich feathers, beads and tall hats.",
-   "Standing shoulder to shoulder, they roll their eyes and flash their teeth to show off how white they are, while young women choose the most handsome."
+   "Seven weeks before Easter, bakeries sell out of round buns filled with whipped cream and topped with icing.",
+   "Children dress up in costumes, go door to door singing for sweets or coins, and wave bare twigs decorated with feathers and paper.",
+   "Kids take turns whacking a wooden barrel full of sweets. The one who knocks down the last piece is crowned 'Cat King'. Long ago, a live cat was trapped inside."
   ],
   "h": {
-   "food": "Millet porridge, peanuts and kilishi (spicy sun-dried meat)",
-   "place": "The Ténéré desert, once home to the world's most isolated tree, until a truck knocked it down in 1973",
-   "person": "Hamani Diori, first president after independence from France in 1960"
+   "food": "Smørrebrød (open sandwiches) and pickled herring",
+   "place": "A small bronze statue of a fairy-tale mermaid sitting on a rock in the capital's harbour",
+   "person": "Hans Christian Andersen, author of The Ugly Duckling"
   },
-  "e": "The Wodaabe are nomadic Fulani cattle herders of the Sahel. At Gerewol, young men spend hours on make-up and dress, then dance and sing for days, sometimes through the night. Tall bodies, white eyes and white teeth are the ideal of beauty, and the judges are young women, whose choice can lead to romance or marriage. One of the biggest gatherings is near In-Gall, during the Cure Salée, when herders bring their animals to the salty pastures after the rains.",
+  "e": "Fastelavn is Denmark's carnival before Lent. The barrel game is called 'slå katten af tønden', 'hit the cat out of the barrel'. Centuries ago a black cat was shut inside, as it was believed to bring bad luck, and it was chased away when the barrel broke. Since the 1800s the barrel holds sweets and the cat is just a picture painted on it. The child who knocks out the bottom becomes Cat Queen, and the one who brings down the last piece becomes Cat King.",
   "ci": {
-   "capital": "Niamey",
-   "lang": "French (plus Hausa, Zarma, Fulfulde, Tamasheq and others)",
-   "pop": "About 27 million",
-   "cur": "West African CFA franc",
-   "fact": "About two-thirds of it lies in the Sahara."
-  },
-  "film": {
-   "src": "media/gerewol-film.mp4",
-   "fx": "dust",
-   "credits": [
-    {
-     "title": "Niger Foudouk Geerewol der Wodaabe Sept. 05-SD (extrait).webm",
-     "artist": "Syydehaas Basel, recut by Funke",
-     "lic": "CC BY 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Niger_Foudouk_Geerewol_der_Wodaabe_Sept._05-SD_(extrait).webm"
-    }
-   ]
+   "capital": "Copenhagen",
+   "lang": "Danish",
+   "pop": "About 6 million",
+   "cur": "Danish krone (kr)",
+   "fact": "Its red-and-white flag, the Dannebrog, is said to be the oldest national flag still in use."
   }
  },
  {
