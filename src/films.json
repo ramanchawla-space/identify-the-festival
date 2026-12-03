@@ -9,21 +9,6 @@
    ]
   ]
  },
- "harbin": {
-  "fx": "snow",
-  "segs": [
-   [
-    "harbin-9",
-    0,
-    18
-   ],
-   [
-    "harbin-11",
-    2,
-    18
-   ]
-  ]
- },
  "ogoh": {
   "fx": "embers",
   "segs": [
@@ -49,36 +34,6 @@
    ]
   ]
  },
- "busojaras": {
-  "fx": "snow",
-  "segs": [
-   [
-    "busojaras-0",
-    0,
-    21.5
-   ]
-  ]
- },
- "menton": {
-  "fx": "",
-  "segs": [
-   [
-    "menton-0",
-    150,
-    12
-   ],
-   [
-    "menton-0",
-    220,
-    12
-   ],
-   [
-    "menton-0",
-    345,
-    12
-   ]
-  ]
- },
  "midsummer": {
   "fx": "",
   "segs": [
@@ -96,16 +51,6 @@
     "midsummer-2",
     330,
     10
-   ]
-  ]
- },
- "oruro": {
-  "fx": "",
-  "segs": [
-   [
-    "oruro-1",
-    0,
-    34
    ]
   ]
  },
@@ -129,21 +74,6 @@
    ]
   ]
  },
- "tbourida": {
-  "fx": "dust",
-  "segs": [
-   [
-    "tbourida-7",
-    0,
-    12.5
-   ],
-   [
-    "tbourida-8",
-    0,
-    15.8
-   ]
-  ]
- },
  "klopse": {
   "fx": "",
   "segs": [
@@ -151,26 +81,6 @@
     "klopse-0",
     0,
     23
-   ]
-  ]
- },
- "goroka2": {
-  "fx": "",
-  "segs": [
-   [
-    "goroka2-2",
-    0,
-    13.5
-   ],
-   [
-    "goroka2-3",
-    0,
-    15
-   ],
-   [
-    "goroka2-6",
-    0,
-    14
    ]
   ]
  },
@@ -191,26 +101,6 @@
     "maslenitsa-3",
     0,
     8.8
-   ]
-  ]
- },
- "kukeri": {
-  "fx": "snow",
-  "segs": [
-   [
-    "kukeri-20",
-    0,
-    14
-   ],
-   [
-    "kukeri-21",
-    0,
-    14
-   ],
-   [
-    "kukeri-10",
-    0,
-    12
    ]
   ]
  },
