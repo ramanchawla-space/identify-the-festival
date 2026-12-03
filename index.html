@@ -251,7 +251,7 @@
   .navbtn{cursor:pointer;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:9px 20px;font-weight:700;box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
   .navbtn:disabled{opacity:.35;cursor:not-allowed}
   .navr{display:flex;gap:10px;align-items:center}
-  .finishbtn{background:transparent;box-shadow:none;border-style:dashed;font-weight:600;color:var(--ink2)}
+  .finishbtn{white-space:nowrap;background:transparent;box-shadow:none;border-style:dashed;font-weight:600;color:var(--ink2)}
   .finishbtn:hover{background:var(--card);color:var(--ink)}
   @media (max-width:640px){ .finishbtn{padding:9px 10px} }
   .mid{display:flex;flex-direction:column;align-items:center;gap:5px}
@@ -311,7 +311,7 @@
 <div id="nav">
   <button class="navbtn" id="prevBtn">‹ Prev</button>
   <div class="mid"><div class="progress" id="progress"></div><div class="dots" id="dots"></div></div>
-  <div class="navr"><button class="navbtn finishbtn" id="finishBtn" title="End the game now and show the final scores">Finish Game</button><button class="navbtn" id="nextBtn">Next ›</button></div>
+  <div class="navr"><button class="navbtn finishbtn" id="finishBtn" title="End the World Tour now and show the final scores">End World Tour</button><button class="navbtn" id="nextBtn">Next ›</button></div>
 </div>
 
 <div id="lightbox"></div>
@@ -1482,7 +1482,7 @@ function buildSlides(){
       </ul>
       <button class="act begin" id="beginBtn">✈ Start the World Tour</button>
       <button class="act" id="shuffleBtn" title="Deal the rounds in a new random order">🔀 Shuffle rounds</button>
-      <div class="foot">Version: 03 Dec 2026 21:48 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
+      <div class="foot">Version: 03 Dec 2026 21:53 · Keys: ← → navigate · H hint · A reveal answer · Esc closes photo</div>
     </div>`;
   stage.appendChild(intro);
 
@@ -1728,7 +1728,7 @@ function showSlide(i){
 }
 let finishedFrom=null; // the round the game was ended early from, so Prev on the scores page returns there
 prevBtn.onclick=()=>{ if(current===GAME.length && finishedFrom!==null){ const r=finishedFrom; finishedFrom=null; return showSlide(r); } if(current>0) showSlide(current-1); else if(current===0) showSlide(-1); };
-finishBtn.onclick=()=>{ if(current<0||current>=GAME.length) return; if(!confirm(`End the game now after round ${current+1} of ${GAME.length} and show the final scores?`)) return; finishedFrom=current; showSlide(GAME.length); };
+finishBtn.onclick=()=>{ if(current<0||current>=GAME.length) return; if(!confirm(`End the World Tour now after round ${current+1} of ${GAME.length} and show the final scores?`)) return; finishedFrom=current; showSlide(GAME.length); };
 nextBtn.onclick=()=>{ if(current<GAME.length) showSlide(current+1); };
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT') return;
